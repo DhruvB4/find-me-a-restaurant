@@ -1,0 +1,14 @@
+{
+  "last_release": "2026-11-18.0",
+  "last_run": "2026-12-04T11:35:17.494715+00:00",
+  "theme": "places",
+  "type": "place",
+  "bbox": {
+    "xmin": 73.65,
+    "ymin": 18.35,
+    "xmax": 74.08,
+    "ymax": 18.75
+  },
+  "backend": "geojson",
+  "output": "C:\\Users\\DHRUV\\Desktop\\FMAR\\pune_overture.geojson"
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Suggest a Pune Restaurant — Find Me A Restaurant</title>
+  <meta name="description" content="Contact Find Me A Restaurant or suggest a Pune restaurant, cafe, or Pure Veg dining spot to add to our directory." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg:#faf9f6; --surface:#fff; --text:#1c1917; --muted:#57534e; --primary:#ea580c; --primary-dark:#c2410c; --border:#e7e5e4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header, footer { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 20px; }
+    footer { border-top:1px solid var(--border); border-bottom:none; text-align:center; font-size:0.86rem; color:var(--muted); margin-top:40px; }
+    .wrap { max-width:760px; margin:0 auto; }
+    .nav { display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; font-size:1.2rem; color:var(--text); text-decoration:none; }
+    .brand span { color:var(--primary); }
+    main { max-width:760px; margin:28px auto; padding:0 20px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; }
+    h1 { font-size:1.85rem; margin-bottom:8px; }
+    p { color:var(--muted); margin-bottom:18px; }
+    label { display:block; font-weight:700; font-size:0.9rem; margin:12px 0 6px; }
+    input, select, textarea { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:9px; font-family:inherit; font-size:0.95rem; }
+    button { margin-top:18px; background:var(--primary); color:#fff; border:none; padding:12px 24px; border-radius:10px; font-weight:700; font-size:0.96rem; cursor:pointer; }
+    button:hover { background:var(--primary-dark); }
+    a { color:var(--primary); text-decoration:none; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="./index.html" class="brand">🍽️ Find Me A <span>Restaurant</span></a>
+    <a href="./index.html">← Back to Quiz</a>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h1>Contact &amp; Suggest a Pune Spot</h1>
+    <p>Know an underrated Pune eatery, Pure Veg thali spot, or cozy cafe we should add? Submit the details below and we will review and tag it within 48 hours.</p>
+
+    <form action="https://formsubmit.co/dhruvjesalanil@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Pune Restaurant Suggestion — Find Me A Restaurant" />
+      <input type="hidden" name="_captcha" value="false" />
+
+      <label for="r-name">Restaurant / Cafe Name *</label>
+      <input type="text" id="r-name" name="restaurant_name" required placeholder="e.g., Wadeshwar, Vaishali, Blue Tokai" />
+
+      <label for="r-area">Pune Neighborhood *</label>
+      <input type="text" id="r-area" name="neighborhood" required placeholder="e.g., Koregaon Park, Baner, Kothrud" />
+
+      <label for="r-diet">Dietary Category *</label>
+      <select id="r-diet" name="dietary_category">
+        <option value="100% Pure Veg">100% Pure Veg Only</option>
+        <option value="Veg & Non-Veg Both">Veg &amp; Non-Veg Both</option>
+        <option value="Non-Veg / Grill Focus">Non-Veg / Grill Focus</option>
+      </select>
+
+      <label for="r-notes">Why do you recommend it? (Signature dish, budget, vibe)</label>
+      <textarea id="r-notes" name="notes" rows="4" placeholder="e.g., Best Mysore masala dosa under ₹400 for two, great for family breakfast..."></textarea>
+
+      <label for="sender-email">Your Email (Optional, for update notification)</label>
+      <input type="email" id="sender-email" name="email" placeholder="you@example.com" />
+
+      <button type="submit">Submit Suggestion</button>
+    </form>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="./index.html">Home</a> • <a href="./about.html">About</a> • <a href="./privacy.html">Privacy Policy</a> • <a href="./disclaimer.html">Disclaimer</a>
+  </div>
+</footer>
+</body>
+</html>
