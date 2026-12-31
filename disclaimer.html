@@ -4,50 +4,99 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Disclaimer &amp; Attribution — Find Me A Restaurant</title>
-  <meta name="description" content="Editorial disclaimer, pricing accuracy notice, and OpenStreetMap data attribution for Find Me A Restaurant." />
+  <meta name="description" content="Important disclaimers, open-data attribution for OpenStreetMap and Overture Maps Foundation, and advertising independence notice for Find Me A Restaurant." />
+  <link rel="canonical" href="https://findmearestaurant.in/disclaimer.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Disclaimer &amp; Attribution — Find Me A Restaurant" />
+  <meta property="og:description" content="Accuracy notice, open-data licenses, and editorial independence policy for Find Me A Restaurant (Pune &amp; PCMC)." />
+  <meta property="og:url" content="https://findmearestaurant.in/disclaimer.html" />
+  <meta name="theme-color" content="#ea580c" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
-    :root { --bg:#faf9f6; --surface:#fff; --text:#1c1917; --muted:#57534e; --primary:#ea580c; --border:#e7e5e4; }
+    :root {
+      --bg:#faf9f6; --surface:#fff; --alt:#f3f1ec; --text:#1c1917; --muted:#57534e;
+      --primary:#ea580c; --primary-dark:#c2410c; --border:#e7e5e4;
+    }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    header, footer { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 20px; }
-    footer { border-top:1px solid var(--border); border-bottom:none; text-align:center; font-size:0.86rem; color:var(--muted); margin-top:40px; }
-    .wrap { max-width:860px; margin:0 auto; }
-    .nav { display:flex; justify-content:space-between; align-items:center; }
+    a { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .nav-wrap { max-width:1040px; margin:0 auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .brand { font-weight:800; font-size:1.2rem; color:var(--text); text-decoration:none; }
     .brand span { color:var(--primary); }
+    .nav-links { display:flex; gap:16px; font-size:0.92rem; font-weight:600; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); }
+    .nav-links a:hover { color:var(--primary); text-decoration:none; }
     main { max-width:860px; margin:28px auto; padding:0 20px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; }
-    h1 { font-size:1.9rem; margin-bottom:12px; }
-    h2 { font-size:1.22rem; margin:22px 0 8px; }
-    p { color:var(--muted); margin-bottom:12px; }
-    a { color:var(--primary); text-decoration:none; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; overflow-wrap:anywhere; }
+    h1 { font-size:clamp(1.6rem,3.5vw,2rem); margin-bottom:10px; line-height:1.25; }
+    h2 { font-size:1.22rem; margin:24px 0 8px; }
+    p, li { color:var(--muted); margin-bottom:12px; }
+    ul { padding-left:20px; margin-bottom:12px; }
+    .meta-note { font-size:0.86rem; color:var(--muted); margin-bottom:18px; }
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:26px 20px; text-align:center; font-size:0.85rem; color:var(--muted); margin-top:44px; }
+    .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-bottom:8px; }
+    @media (max-width:520px) {
+      header { position:static; }
+      .nav-wrap { padding:10px 14px; }
+      main { padding:0 12px; margin:16px auto; }
+      .card { padding:18px 16px; }
+    }
   </style>
 </head>
 <body>
 <header>
-  <div class="wrap nav">
-    <a href="./index.html" class="brand">🍽️ Find Me A <span>Restaurant</span></a>
-    <a href="./index.html">← Back to Quiz</a>
+  <div class="nav-wrap">
+    <a href="./index.html" class="brand">Find Me A <span>Restaurant</span></a>
+    <nav class="nav-links">
+      <a href="./index.html#quiz-section">Fit Matcher</a>
+      <a href="./index.html#explorer-section">All Pune Spots</a>
+      <a href="./pune/index.html">Pune Guides</a>
+      <a href="./index.html#faq-section">FAQs</a>
+    </nav>
   </div>
 </header>
 <main>
-  <div class="card">
-    <h1>Disclaimer &amp; Data Attribution</h1>
-    <h2>1. Menu, Pricing &amp; Dietary Verification</h2>
-    <p>Approximate costs for two, cuisines, and dietary tags (such as 100% Pure Veg or Mixed Kitchen) on <strong>Find Me A Restaurant</strong> are curated for informational convenience. Restaurant menus, management, and kitchen policies can change without notice—please verify strict dietary or allergen requirements directly with the restaurant before ordering.</p>
+  <article class="card">
+    <h1>Disclaimer &amp; Attribution</h1>
+    <p class="meta-note">Last updated: December 31, 2026</p>
 
-    <h2>2. OpenStreetMap Attribution</h2>
-    <p>Base geographic coordinates, neighborhood boundaries, and venue metadata are derived in part from <strong>OpenStreetMap</strong> (© OpenStreetMap contributors), made available under the Open Database License (ODbL).</p>
+    <h2>No Invented Ratings or Guessed Costs</h2>
+    <p>Only venues explicitly marked <em>Editor-Verified</em> may include short editorial notes (and an approximate cost note only when verified). Open-data directory entries are compiled from OpenStreetMap and Overture Maps Foundation and display factual attributes only&mdash;we do not assign invented star ratings, placeholder taste scores, or guessed costs for two.</p>
 
-    <h2>3. Trademarks</h2>
-    <p>All restaurant names, Google Maps links, and WhatsApp trademarks belong to their respective owners. Find Me A Restaurant is an independent discovery guide and is not affiliated with Zomato, Swiggy, or Google Maps.</p>
-  </div>
+    <h2>Accuracy, Menus &amp; Dietary Safety</h2>
+    <p>Opening hours (including live Pune IST <em>Open Now</em> indicators parsed from open-data hour strings), street addresses, phone numbers, cuisines, and amenity tags are provided for general informational convenience. Restaurants may change ownership, operating hours, menus, kitchen practices, or pricing without notice. We do not display crowdsourced dietary labels; if strict vegetarian separation, Jain options, or allergen safety matters to you, confirm directly with the venue before visiting or ordering.</p>
+
+    <h2>Open-Data Attribution</h2>
+    <p>Directory listings and geographic attributes on <strong>Find Me A Restaurant</strong> are derived from public, permissively licensed open mapping datasets:</p>
+    <ul>
+      <li><strong>OpenStreetMap:</strong> Map and venue data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, available under the Open Database License (ODbL).</li>
+      <li><strong>Overture Maps Foundation:</strong> Place records sourced from the <a href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> under applicable open licenses (CDLA-Permissive-2.0, Apache-2.0, or CC0-1.0, depending on the underlying provider).</li>
+    </ul>
+
+    <h2>External Links &amp; Non-Affiliation</h2>
+    <p><strong>Find Me A Restaurant</strong> is an independent informational project and is not affiliated with, sponsored by, or endorsed by any listed restaurant, chain brand, Google Maps, Meta (Instagram/Facebook), WhatsApp, or any food-delivery platform. External links open third-party websites or map services whose content, pricing, photos, and policies are outside our control.</p>
+
+    <h2>Editorial Independence &amp; Advertising</h2>
+    <p>Restaurants cannot pay to alter Match % scores or boost their placement in our matcher or neighborhood guides. This site is kept free through optional display advertising (such as Google AdSense), which does not influence directory rankings or recommendations.</p>
+
+    <h2>Limitation of Liability</h2>
+    <p>All content is provided on an &ldquo;as is&rdquo; basis for convenience. By using this site, you agree to verify critical details (including hours, location, pricing, and ingredients) directly with the venue before visiting or placing an order, and that Find Me A Restaurant is not liable for closed venues, listing inaccuracies, or dining experiences.</p>
+
+    <p style="margin-top:18px;margin-bottom:0;">For attribution notices or general questions, visit our <a href="./contact.html">Contact page</a>.</p>
+  </article>
 </main>
 <footer>
-  <div class="wrap">
-    <a href="./index.html">Home</a> • <a href="./about.html">About</a> • <a href="./privacy.html">Privacy Policy</a> • <a href="./contact.html">Contact</a>
+  <div class="footer-links">
+    <a href="./index.html">Home</a>
+    <a href="./pune/index.html">Pune Guides</a>
+    <a href="./about.html">About &amp; Methodology</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./disclaimer.html">Disclaimer &amp; Attribution</a>
+    <a href="./contact.html">Contact</a>
   </div>
+  <p>Last updated: 2026-12-31 • Map &amp; venue data: © OpenStreetMap contributors, Overture Maps Foundation.</p>
 </footer>
 </body>
 </html>

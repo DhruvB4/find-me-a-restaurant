@@ -4,62 +4,105 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Find Me A Restaurant</title>
-  <meta name="description" content="Privacy Policy for Find Me A Restaurant, including local browser GPS handling and Google AdSense cookie disclosures." />
+  <meta name="description" content="Privacy Policy for Find Me A Restaurant detailing local browser GPS handling, Cloudflare Pages hosting logs, Google AdSense advertising cookies, and FormSubmit contact messages." />
+  <link rel="canonical" href="https://findmearestaurant.in/privacy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy Policy — Find Me A Restaurant" />
+  <meta property="og:description" content="How Find Me A Restaurant handles browser GPS coordinates, hosting logs, advertising cookies, and optional contact form messages." />
+  <meta property="og:url" content="https://findmearestaurant.in/privacy.html" />
+  <meta name="theme-color" content="#ea580c" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
-    :root { --bg:#faf9f6; --surface:#fff; --text:#1c1917; --muted:#57534e; --primary:#ea580c; --border:#e7e5e4; }
+    :root {
+      --bg:#faf9f6; --surface:#fff; --alt:#f3f1ec; --text:#1c1917; --muted:#57534e;
+      --primary:#ea580c; --primary-dark:#c2410c; --border:#e7e5e4;
+    }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    header, footer { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 20px; }
-    footer { border-top:1px solid var(--border); border-bottom:none; text-align:center; font-size:0.86rem; color:var(--muted); margin-top:40px; }
-    .wrap { max-width:860px; margin:0 auto; }
-    .nav { display:flex; justify-content:space-between; align-items:center; }
+    a { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .nav-wrap { max-width:1040px; margin:0 auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .brand { font-weight:800; font-size:1.2rem; color:var(--text); text-decoration:none; }
     .brand span { color:var(--primary); }
+    .nav-links { display:flex; gap:16px; font-size:0.92rem; font-weight:600; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); }
+    .nav-links a:hover { color:var(--primary); text-decoration:none; }
     main { max-width:860px; margin:28px auto; padding:0 20px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; }
-    h1 { font-size:1.9rem; margin-bottom:12px; }
-    h2 { font-size:1.22rem; margin:22px 0 8px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; overflow-wrap:anywhere; }
+    h1 { font-size:clamp(1.6rem,3.5vw,2rem); margin-bottom:10px; line-height:1.25; }
+    h2 { font-size:1.22rem; margin:24px 0 8px; }
     p, li { color:var(--muted); margin-bottom:12px; }
-    ul { padding-left:20px; }
-    a { color:var(--primary); text-decoration:none; }
+    ul { padding-left:20px; margin-bottom:12px; }
+    .meta-note { font-size:0.86rem; color:var(--muted); margin-bottom:18px; }
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:26px 20px; text-align:center; font-size:0.85rem; color:var(--muted); margin-top:44px; }
+    .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-bottom:8px; }
+    @media (max-width:520px) {
+      header { position:static; }
+      .nav-wrap { padding:10px 14px; }
+      main { padding:0 12px; margin:16px auto; }
+      .card { padding:18px 16px; }
+    }
   </style>
 </head>
 <body>
 <header>
-  <div class="wrap nav">
-    <a href="./index.html" class="brand">🍽️ Find Me A <span>Restaurant</span></a>
-    <a href="./index.html">← Back to Quiz</a>
+  <div class="nav-wrap">
+    <a href="./index.html" class="brand">Find Me A <span>Restaurant</span></a>
+    <nav class="nav-links">
+      <a href="./index.html#quiz-section">Fit Matcher</a>
+      <a href="./index.html#explorer-section">All Pune Spots</a>
+      <a href="./pune/index.html">Pune Guides</a>
+      <a href="./index.html#faq-section">FAQs</a>
+    </nav>
   </div>
 </header>
 <main>
-  <div class="card">
+  <article class="card">
     <h1>Privacy Policy</h1>
-    <p><em>Last Updated: December 2026</em></p>
-    <p><strong>Find Me A Restaurant</strong> respects your privacy. This policy explains what information is processed when you use our website.</p>
+    <p class="meta-note">Last updated: December 31, 2026</p>
+    <p><strong>Find Me A Restaurant</strong> (<a href="https://findmearestaurant.in/">findmearestaurant.in</a>) is operated by <strong>Dhruv Bhat</strong>. We designed this site as a static, zero-login web tool to minimize the amount of personal information collected.</p>
 
-    <h2>1. No Accounts or Personal Registration</h2>
-    <p>You can take our restaurant matching quiz and browse all Pune listings without creating an account or providing your name, email address, or phone number.</p>
+    <h2>1. No Accounts or Personal Profiles</h2>
+    <p>You do not need to create an account, sign in, or submit a phone number to use the 4-step Fit Matcher, Explorer filters, tie-breaker wheel, or Pune neighborhood guides. Quiz choices remain in your browser session and are not sent to any database operated by us.</p>
 
     <h2>2. Optional Browser GPS Location</h2>
-    <p>If you click the optional <strong>Use My GPS</strong> button, your browser computes the distance between your device and major Pune neighborhoods locally in JavaScript. Your GPS coordinates are never transmitted to or stored on our servers.</p>
+    <p>If you choose to tap <strong>Use My GPS</strong> on Step 1 of the Fit Matcher, your browser shares your coordinates locally with client-side JavaScript solely to select the closest Pune or PCMC neighborhood hub. Those coordinates are not transmitted to, logged by, or stored on any server operated by Find Me A Restaurant.</p>
 
-    <h2>3. Google AdSense &amp; Advertising Cookies</h2>
-    <p>We use Google AdSense to display advertisements and keep Find Me A Restaurant free for all visitors:</p>
+    <h2>3. Hosting &amp; Security Logs (Cloudflare Pages)</h2>
+    <p>This website is hosted on <strong>Cloudflare Pages</strong>. Like most web hosts and CDNs, Cloudflare may automatically process standard request metadata—such as IP address, browser type, device details, referring URL, and timestamps—for security, DDoS protection, and site delivery in accordance with Cloudflare's privacy policy.</p>
+
+    <h2>4. Advertising &amp; Third-Party Cookies (Google AdSense)</h2>
+    <p>We may display advertisements served by third-party vendors, including <strong>Google AdSense</strong>, to keep Find Me A Restaurant free:</p>
     <ul>
-      <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.</li>
-      <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to Find Me A Restaurant and/or other sites on the Internet.</li>
-      <li>You may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
+      <li>Third-party vendors, including Google, use cookies or similar technologies to serve ads based on a visitor's prior visits to this site or other websites.</li>
+      <li>Google's use of advertising cookies enables Google and its partners to serve ads to visitors based on their visits to this site and/or other sites on the Internet.</li>
+      <li>Visitors may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or review how Google uses data at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Technologies</a>. Visitors can also opt out of some third-party vendors' uses of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
     </ul>
 
-    <h2>4. External Links</h2>
-    <p>Restaurant cards include links to Google Maps and WhatsApp sharing. Once you leave our website, the privacy policies of those third-party platforms apply.</p>
-  </div>
+    <h2>5. Contact Form Messages (FormSubmit)</h2>
+    <p>If you voluntarily submit a message through our <a href="./contact.html">Contact page</a>, the details you enter (topic, name, optional email address, and message text) are transmitted via <strong>FormSubmit</strong> (formsubmit.co) to the site operator's email inbox solely to read your inquiry and respond if you requested a reply. We do not sell, rent, or use contact form submissions for marketing lists.</p>
+
+    <h2>6. External Links</h2>
+    <p>Listing cards include links to third-party services such as Google Maps, restaurant websites, official menus, social pages (Instagram/Facebook), and WhatsApp sharing. Clicking those links is governed by the respective third party's privacy policy and terms.</p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>Find Me A Restaurant is a general-audience dining guide and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+    <h2>8. Changes &amp; Contact</h2>
+    <p>We may update this Privacy Policy as site features or advertising configurations evolve; any revisions will appear on this page with an updated date. For privacy questions or requests to delete a message you previously submitted via the Contact form, please reach out through our <a href="./contact.html">Contact page</a>.</p>
+  </article>
 </main>
 <footer>
-  <div class="wrap">
-    <a href="./index.html">Home</a> • <a href="./about.html">About</a> • <a href="./disclaimer.html">Disclaimer</a> • <a href="./contact.html">Contact</a>
+  <div class="footer-links">
+    <a href="./index.html">Home</a>
+    <a href="./pune/index.html">Pune Guides</a>
+    <a href="./about.html">About &amp; Methodology</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./disclaimer.html">Disclaimer &amp; Attribution</a>
+    <a href="./contact.html">Contact</a>
   </div>
+  <p>Last updated: 2026-12-31 • Map &amp; venue data: © OpenStreetMap contributors, Overture Maps Foundation.</p>
 </footer>
 </body>
 </html>

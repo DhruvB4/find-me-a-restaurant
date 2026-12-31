@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Find Me A Restaurant — Where to Eat in Pune in 15 Seconds (No Login)</title>
-  <meta name="description" content="Take a 5-question mood, budget, and companion quiz on Find Me A Restaurant to discover the best Pure Veg, date-night, family, and budget restaurants across Pune. Instant match scores, no login required." />
+  <title>Find Me A Restaurant — Pune Restaurant Fit Matcher &amp; Guides</title>
+  <meta name="description" content="Find where to eat across 18 Pune and PCMC neighborhoods using open data. Match by area, venue type, cuisine, Open Now hours, seating, and Wi-Fi—zero fake ratings." />
+  <link rel="canonical" href="https://findmearestaurant.in/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Find Me A Restaurant — Pune Restaurant Fit Matcher &amp; Guides" />
+  <meta property="og:description" content="Match Pune &amp; PCMC restaurants, cafes, bakeries, and cuisines against your real criteria—no login, no fake scores." />
+  <meta property="og:url" content="https://findmearestaurant.in/" />
+  <meta name="theme-color" content="#ea580c" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -16,8 +22,12 @@
       --primary: #ea580c;
       --primary-dark: #c2410c;
       --primary-soft: #ffedd5;
-      --veg: #15803d;
-      --veg-soft: #dcfce7;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #92400e;
+      --warn-soft: #fef3c7;
+      --bad: #991b1b;
+      --bad-soft: #fee2e2;
       --border: #e7e5e4;
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
       --radius: 14px;
@@ -33,7 +43,6 @@
     a { color: var(--primary); text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
 
-    /* Header */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -51,28 +60,15 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { font-size: 1.2rem; font-weight: 800; color: var(--text); }
     .brand span { color: var(--primary); }
     .nav-links { display: flex; gap: 16px; font-size: 0.92rem; font-weight: 600; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--primary); }
 
-    /* Container */
     .container { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      max-width: 720px;
-      margin: 8px auto 28px;
-    }
+    .hero { text-align: center; max-width: 740px; margin: 8px auto 28px; }
     .badge-pill {
       display: inline-block;
       background: var(--primary-soft);
@@ -83,51 +79,29 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
-    .hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      line-height: 1.2;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.45rem); line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
     .hero p { color: var(--muted); font-size: 1.02rem; }
 
-    /* Quiz Card */
     .quiz-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 26px;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto 32px;
     }
-    .progress-bar {
-      height: 6px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 20%;
-      transition: width 0.25s ease;
-    }
-    .step-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-    .step-header h2 { font-size: 1.25rem; }
+    .progress-bar { height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+    .progress-fill { height: 100%; background: var(--primary); width: 25%; transition: width 0.25s ease; }
+    .step-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+    .step-header h2 { font-size: 1.2rem; }
+    .step-hint { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
     .step-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+      gap: 10px;
       margin-bottom: 20px;
       max-height: 360px;
       overflow-y: auto;
@@ -137,89 +111,37 @@
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 13px 15px;
+      padding: 12px 14px;
       text-align: left;
       transition: all 0.15s ease;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .opt-btn:hover { border-color: #fdba74; background: #fffaf5; }
-    .opt-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-    .opt-title { font-weight: 700; font-size: 0.96rem; color: var(--text); }
-    .opt-sub { font-size: 0.81rem; color: var(--muted); }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-title { font-weight: 700; font-size: 0.94rem; color: var(--text); }
+    .opt-sub { font-size: 0.79rem; color: var(--muted); }
 
     .gps-btn {
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--text);
     }
-    .gps-btn:hover { background: #e7e5e4; }
-
-    .quiz-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
+    .quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
+    .btn-secondary { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; }
     .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-wa { background: #16a34a; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; }
 
-    /* AdSense Safe Container */
-    .ad-slot {
-      max-width: 780px;
-      margin: 24px auto;
-      padding: 14px;
-      border: 1px dashed #d6d3d1;
-      border-radius: 10px;
-      text-align: center;
-      color: #a8a29e;
-      font-size: 0.78rem;
-      background: #fcfbf9;
-    }
-
-    /* Results Section */
-    .results-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .results-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-bottom: 36px;
-    }
+    .results-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .results-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-bottom: 24px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -229,79 +151,45 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      overflow-wrap: anywhere;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .match-badge {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .diet-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-top: 4px;
-    }
-    .diet-veg { background: var(--veg-soft); color: var(--veg); }
-    .diet-both { background: #fef3c7; color: #92400e; }
-    .diet-nonveg { background: #fee2e2; color: #991b1b; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h3 { overflow-wrap: anywhere; }
+    .match-badge { background: var(--primary); color: #fff; font-weight: 800; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .match-alt { background: var(--warn-soft); color: var(--warn); }
+    .alt-banner { background: var(--warn-soft); color: var(--warn); font-size: 0.78rem; font-weight: 700; padding: 5px 9px; border-radius: 8px; margin-top: 8px; }
 
-    .why-box {
-      background: var(--surface-alt);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-    .scores-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 0.82rem;
-    }
-    .bar-bg {
-      height: 6px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      margin-top: 4px;
-      overflow: hidden;
-    }
-    .bar-fill { height: 100%; background: var(--primary); }
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--surface-alt); color: var(--text); }
+    .tag-editor { background: var(--primary-soft); color: var(--primary-dark); }
+    .tag-open { background: var(--ok-soft); color: var(--ok); }
+    .tag-closed { background: var(--bad-soft); color: var(--bad); }
+
+    .fit-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .fit-pill { font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+    .fit-yes { background: var(--ok-soft); color: var(--ok); }
+    .fit-part { background: var(--warn-soft); color: var(--warn); }
+    .fit-na { background: var(--surface-alt); color: var(--muted); }
+
+    .meta-line { font-size: 0.83rem; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
+    .why-box { background: var(--surface-alt); padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; color: var(--text); margin-top: 10px; }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .action-link {
+      flex: 1 1 auto;
       text-align: center;
-      padding: 9px 10px;
+      padding: 8px 9px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.81rem;
       font-weight: 700;
       border: 1px solid var(--border);
       color: var(--text);
       background: var(--surface);
+      white-space: nowrap;
     }
-    .action-wa {
-      background: #16a34a;
-      color: #fff;
-      border: none;
-    }
+    .action-wa { background: #16a34a; color: #fff; border: none; }
 
-    /* Explorer Section */
     .section-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -309,89 +197,54 @@
       padding: 24px;
       margin-bottom: 32px;
     }
-    .filters-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin: 16px 0 20px;
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .preset-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
+    .preset-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .filters-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin: 14px 0 20px; }
     .filters-bar input, .filters-bar select {
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 16px;
       background: var(--surface);
       color: var(--text);
+      width: 100%;
     }
 
-    /* SEO Table & FAQ */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.9rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
     th { background: var(--surface-alt); font-weight: 700; }
-    details {
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-    }
+    details { border-bottom: 1px solid var(--border); padding: 12px 0; }
     summary { font-weight: 700; cursor: pointer; }
     details p { margin-top: 8px; color: var(--muted); font-size: 0.93rem; }
 
-    /* Modal (Spin Wheel) */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border-radius: var(--radius);
-      max-width: 560px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 24px;
-      position: relative;
-    }
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      background: var(--surface-alt);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-weight: 700;
-    }
+    .modal-box { background: var(--surface); border-radius: var(--radius); max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: var(--surface-alt); border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; }
 
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 28px 20px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 10px;
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+
+    @media (max-width: 520px) {
+      header { position: static; }
+      .nav-wrap { padding: 10px 14px; }
+      .container { padding: 16px 12px 44px; }
+      .quiz-card, .section-box, .card { padding: 16px; }
+      .action-link { padding: 10px 12px; }
+      .modal-box { padding: 18px; }
     }
   </style>
 </head>
@@ -399,9 +252,9 @@
 
 <header>
   <div class="nav-wrap">
-    <a href="./index.html" class="brand">🍽️ Find Me A <span>Restaurant</span></a>
+    <a href="./index.html" class="brand">Find Me A <span>Restaurant</span></a>
     <nav class="nav-links">
-      <a href="#quiz-section">15s Quiz</a>
+      <a href="#quiz-section">Fit Matcher</a>
       <a href="#explorer-section">All Pune Spots</a>
       <a href="./pune/index.html">Pune Guides</a>
       <a href="#faq-section">FAQs</a>
@@ -411,190 +264,177 @@
 
 <main class="container">
   <section class="hero">
-    <span class="badge-pill">100% Free • Zero Login • Instant Pune Match</span>
-    <h1>Stop Scrolling 500 Menus. Find Your Exact Pune Spot in 5 Taps.</h1>
-    <p>Tell us who you are going with, your dietary rule, and whether you care more about Instagram ambiance or pure food taste.</p>
+    <span class="badge-pill">Free • Zero Login • 4-Step Pune Fit Matcher</span>
+    <h1>Match Your Pune Dining Spot by Cuisine &amp; Practical Fit—No Guessed Ratings.</h1>
+    <p>Pick your neighborhood, venue type, cuisine, and practical must-haves. We calculate an honest Match % purely from confirmed OpenStreetMap and Overture Maps details.</p>
   </section>
 
-  <!-- 5-Step Interactive Quiz -->
   <section id="quiz-section" class="quiz-card">
     <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
     <div class="step-header">
       <h2 id="step-title">Step 1: Which Pune neighborhood?</h2>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button type="button" id="gps-btn" class="gps-btn" onclick="detectNearestHub()">📍 Use My GPS</button>
-        <span id="step-count" class="step-count">1 of 5</span>
+        <button type="button" id="gps-btn" class="gps-btn" onclick="detectNearestHub()">Use My GPS</button>
+        <span id="step-count" class="step-count">1 of 4</span>
       </div>
     </div>
-
+    <p id="step-hint" class="step-hint"></p>
     <div id="options-container" class="options-grid"></div>
-
     <div class="quiz-nav">
       <button type="button" id="prev-btn" class="btn-secondary" onclick="prevStep()" disabled>← Back</button>
-      <button type="button" id="next-btn" class="btn-primary" onclick="nextStep()">Next →</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="clear-step-btn" class="btn-secondary" onclick="clearCurrentStep()" style="display:none;">Skip / Any</button>
+        <button type="button" id="next-btn" class="btn-primary" onclick="nextStep()">Next →</button>
+      </div>
     </div>
   </section>
 
-  <!-- AdSense Placeholder (Safe spacing away from interactive controls) -->
-  <div class="ad-slot" aria-label="Advertisement">
-    Advertisement Slot (Google AdSense Responsive Display Unit)
-  </div>
-
-  <!-- Personalized Match Results -->
-  <section id="results-section" style="display:none;">
+  <section id="results-section" style="display:none;margin-bottom:34px;">
     <div class="results-header">
       <div>
-        <h2 id="results-heading">Top Matches For Tonight</h2>
-        <p id="results-sub" style="color:var(--muted);font-size:0.92rem;"></p>
+        <h2 id="results-heading">Top 5 Matches</h2>
+        <p id="results-sub" style="color:var(--muted);font-size:0.9rem;"></p>
       </div>
       <div class="results-actions">
-        <button type="button" class="btn-secondary" onclick="openWheelModal()">🎡 Spin the Wheel Tie-Breaker</button>
-        <button type="button" class="btn-primary" onclick="resetQuiz()">↻ Retake Quiz</button>
+        <a id="share-all-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">Share Picks on WhatsApp</a>
+        <button type="button" id="wheel-open-btn" class="btn-secondary" onclick="openWheelModal()">Spin Tie-Breaker</button>
+        <button type="button" class="btn-primary" onclick="resetQuiz()">↻ Retake</button>
       </div>
     </div>
     <div id="top-matches-grid" class="cards-grid"></div>
   </section>
 
-  <!-- Full Filterable Pune Explorer -->
   <section id="explorer-section" class="section-box">
-    <h2>Explore All Curated Pune Restaurants (<span id="total-count">0</span>)</h2>
-    <p style="color:var(--muted);font-size:0.92rem;">Filter across 18 Pune &amp; PCMC neighborhoods with strict Pure Veg controls and live ambiance vs. food ratings.</p>
+    <h2>Explore Pune &amp; PCMC Listings (<span id="total-count">0</span>)</h2>
+    <p style="color:var(--muted);font-size:0.92rem;">Most completely mapped venues appear first. Quick-filter by live <strong>Open Now</strong> (Pune IST), cuisine, Wi-Fi, seating, or local independents.</p>
+
+    <div class="preset-row" id="preset-row">
+      <button type="button" class="preset-chip" data-preset="open_now" onclick="togglePreset('open_now')">Open Now</button>
+      <button type="button" class="preset-chip" data-preset="local_only" onclick="togglePreset('local_only')">Local Only (No Chains)</button>
+      <button type="button" class="preset-chip" data-preset="outdoor_seating" onclick="togglePreset('outdoor_seating')">Outdoor Seating</button>
+      <button type="button" class="preset-chip" data-preset="wifi" onclick="togglePreset('wifi')">Wi-Fi</button>
+      <button type="button" class="preset-chip" data-preset="menu_url" onclick="togglePreset('menu_url')">Has Menu Link</button>
+    </div>
 
     <div class="filters-bar">
-      <input type="text" id="search-input" placeholder="Search name or cuisine (e.g., Misal, Sushi)..." oninput="renderExplorer()" />
-      <select id="filter-area" onchange="renderExplorer()">
+      <input type="text" id="search-input" placeholder="Search name, cuisine, brand, or street..." oninput="resetAndRenderExplorer()" />
+      <select id="filter-area" onchange="resetAndRenderExplorer()">
         <option value="all">All Pune Areas</option>
       </select>
-      <select id="filter-diet" onchange="renderExplorer()">
-        <option value="all">All Diets</option>
-        <option value="pure_veg">100% Pure Veg Only</option>
-        <option value="both">Veg &amp; Non-Veg Both</option>
-        <option value="non_veg_focus">Non-Veg / Grill Focus</option>
+      <select id="filter-type" onchange="resetAndRenderExplorer()">
+        <option value="all">All Venue Types</option>
       </select>
-      <select id="filter-budget" onchange="renderExplorer()">
-        <option value="all">Any Budget (for two)</option>
-        <option value="under_500">Under ₹500</option>
-        <option value="500_1200">₹500 – ₹1,200</option>
-        <option value="1200_2500">₹1,200 – ₹2,500</option>
-        <option value="above_2500">₹2,500+</option>
+      <select id="filter-cuisine" onchange="resetAndRenderExplorer()">
+        <option value="all">All Cuisines</option>
       </select>
-      <select id="sort-by" onchange="renderExplorer()">
-        <option value="food">Sort: Highest Food Quality</option>
-        <option value="ambiance">Sort: Best Ambiance</option>
+      <select id="sort-by" onchange="resetAndRenderExplorer()">
+        <option value="recommended">Sort: Most Detailed</option>
+        <option value="open_now">Sort: Open Now First</option>
         <option value="name">Sort: A to Z</option>
       </select>
     </div>
 
     <div id="explorer-grid" class="cards-grid" style="margin-bottom:0;"></div>
+    <div id="load-more-wrap" style="text-align:center;margin-top:20px;display:none;">
+      <button type="button" class="btn-secondary" id="load-more-btn" onclick="loadMoreExplorer()">Show 24 More</button>
+    </div>
   </section>
 
-  <!-- SEO Neighborhood Dining Comparison Table -->
   <section id="area-guide" class="section-box">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-      <h2>Pune Dining Hub Comparison Guide (2026)</h2>
-      <a href="./pune/index.html" style="font-weight:700;font-size:0.92rem;">Browse All Area Guides →</a>
+      <h2>Popular Pune Dining Hubs</h2>
+      <a href="./pune/index.html" style="font-weight:700;font-size:0.92rem;">Browse All Neighborhood Guides →</a>
     </div>
-    <p style="color:var(--muted);font-size:0.92rem;margin-top:6px;">Not sure which neighborhood fits your group? Compare Pune's busiest food districts by average cost for two, Pure Veg availability, and crowd vibe.</p>
+    <p style="color:var(--muted);font-size:0.92rem;margin-top:6px;">Compare Pune's main food districts before picking a neighborhood.</p>
     <div style="overflow-x:auto;">
       <table>
         <thead>
           <tr>
             <th>Pune Neighborhood</th>
-            <th>Best Known For</th>
-            <th>Avg. Cost for Two</th>
-            <th>Pure Veg Options</th>
-            <th>Top Vibe</th>
+            <th>Known For</th>
+            <th>Common Dining Format</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong><a href="./pune/koregaon-park-romantic-date-restaurants.html">Koregaon Park (KP)</a></strong></td>
-            <td>Garden cafes, Pan-Asian, artisanal pizza</td>
-            <td>₹1,200 – ₹2,500</td>
-            <td>High (Sante Spa, Dario's)</td>
-            <td>Romantic Dates &amp; Rooftops</td>
+            <td><strong><a href="./pune/index.html#koregaon-park">Koregaon Park (KP)</a></strong></td>
+            <td>Garden cafes, Pan-Asian, European bistros</td>
+            <td>Courtyard seating &amp; evening sit-down spots</td>
           </tr>
           <tr>
-            <td><strong><a href="./pune/fc-jm-road-pure-veg-restaurants.html">FC &amp; JM Road</a></strong></td>
-            <td>Heritage South Indian, Irani cafes, Maharashtrian thalis</td>
-            <td>₹250 – ₹950</td>
-            <td>Very High (Vaishali, Shabree)</td>
-            <td>Student Hangouts &amp; Family</td>
+            <td><strong><a href="./pune/index.html#fc-jm-road">FC &amp; JM Road</a></strong></td>
+            <td>South Indian snacks, regional thalis, coffee houses</td>
+            <td>Casual counters &amp; student dining</td>
           </tr>
           <tr>
-            <td><strong><a href="./pune/baner-balewadi-romantic-date-restaurants.html">Baner &amp; Balewadi High St.</a></strong></td>
-            <td>Modern Indian, sushi, European bistros</td>
-            <td>₹1,000 – ₹2,200</td>
-            <td>Moderate (Anna Idli, thalis)</td>
-            <td>Weekend Groups &amp; Corporate</td>
+            <td><strong><a href="./pune/index.html#baner-balewadi">Baner &amp; Balewadi</a></strong></td>
+            <td>Modern Indian, microbreweries, global cafes</td>
+            <td>Group seating &amp; IT corridor dining</td>
           </tr>
           <tr>
-            <td><strong><a href="./pune/sadashiv-peth-deccan-pure-veg-restaurants.html">Sadashiv Peth &amp; Deccan</a></strong></td>
-            <td>Authentic Puneri misal, traditional thalis, bistros</td>
-            <td>₹220 – ₹1,400</td>
-            <td>Very High (Durvankur, Bedekar)</td>
-            <td>Elders, Families &amp; Foodies</td>
+            <td><strong><a href="./pune/index.html#sadashiv-peth-deccan">Sadashiv Peth &amp; Deccan</a></strong></td>
+            <td>Traditional thalis, misal joints, Prabhat Road bistros</td>
+            <td>Heritage halls &amp; family eateries</td>
           </tr>
           <tr>
-            <td><strong><a href="./pune/camp-mg-road-budget-restaurants-under-500.html">Camp &amp; MG Road</a></strong></td>
-            <td>140-year-old Parsi cafes, Irani biryani, sizzlers</td>
-            <td>₹350 – ₹1,200</td>
-            <td>Moderate</td>
-            <td>Heritage Food Trails</td>
+            <td><strong><a href="./pune/index.html#camp-mg-road">Camp &amp; MG Road</a></strong></td>
+            <td>Irani cafes, Parsi eateries, heritage bakeries</td>
+            <td>Classic food walks &amp; casual bites</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- SEO FAQ Accordion -->
   <section id="faq-section" class="section-box">
-    <h2>Frequently Asked Questions About Dining in Pune</h2>
+    <h2>Frequently Asked Questions</h2>
     <details>
-      <summary>How does Find Me A Restaurant guarantee 100% Pure Veg recommendations?</summary>
-      <p>When you select "100% Pure Veg Only" in Step 3 of the quiz (or in the explorer filter), our engine applies a strict exclusion rule that removes all mixed-kitchen and non-vegetarian venues before calculating match percentages.</p>
+      <summary>How is the Match % calculated without star ratings?</summary>
+      <p>Each step carries a fixed weight: Area (30), Venue Type (25), Cuisine (30), and Practical Must-Haves (15). Steps you skip are excluded from the denominator—so if you leave cuisine open, a place matching your area and venue type still scores 100%. Missing open-data tags are labeled <strong>Not listed</strong> rather than assumed to be "No."</p>
     </details>
     <details>
-      <summary>Which areas in Pune are best for a quiet first date?</summary>
-      <p>Koregaon Park (Lanes 1 to 7), Prabhat Road in Deccan, Kalyani Nagar, and Balewadi High Street offer the highest concentration of calm courtyard cafes and sit-down European/Asian bistros.</p>
+      <summary>Why are veg / non-veg filters not included?</summary>
+      <p>Crowdsourced dietary tags in open map datasets are sparse and often outdated or inaccurate across Pune. Rather than showing misleading dietary labels, we filter by cuisine and venue type and link directly to each restaurant's official menu, social page, and Google Maps listing so you can verify ingredients firsthand.</p>
     </details>
     <details>
-      <summary>Where can I take elders or a large family for a traditional thali in Pune?</summary>
-      <p>Shabree (off FC Road), Durvankur Dining Hall (Tilak Road), and Sukanta (Deccan Gymkhana) are top-rated for comfortable family seating and unlimited Maharashtrian or Gujarati thalis.</p>
+      <summary>Why do some results show "Close Alternative"?</summary>
+      <p>To keep you from hitting an empty screen, the matcher aims to show up to 5 options. When fewer than 5 exact matches exist in your neighborhood, it gradually pulls nearby hubs or other venue types and labels each fallback clearly.</p>
     </details>
     <details>
-      <summary>Is Find Me A Restaurant free to use and does it store my GPS location?</summary>
-      <p>Yes, Find Me A Restaurant requires zero login and is 100% free. If you tap "Use My GPS", coordinates are calculated locally inside your browser to find the nearest Pune neighborhood and are never sent to any external server.</p>
+      <summary>Is Find Me A Restaurant free and does it store my GPS location?</summary>
+      <p>Yes—no login or payment is required. When you tap "Use My GPS", coordinates are calculated locally inside your browser to pick the nearest Pune hub and are not sent to any server.</p>
     </details>
   </section>
 </main>
 
-<!-- Spin the Wheel Modal -->
-<div id="wheel-modal" class="modal-backdrop">
+<div id="wheel-modal" class="modal-backdrop" onclick="if (event.target === this) closeModal('wheel-modal')">
   <div class="modal-box" style="text-align:center;">
     <button type="button" class="modal-close" onclick="closeModal('wheel-modal')">✕</button>
-    <h3>🎡 Can't Decide? Spin Your Top Matches!</h3>
-    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">Loaded with your top quiz picks</p>
-    <canvas id="wheel-canvas" width="300" height="300" style="max-width:100%;margin:0 auto 14px;display:block;"></canvas>
+    <h3>Can't Decide? Spin Your Matches</h3>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">The arrow on the right selects the winner</p>
+    <div style="position:relative;width:300px;max-width:100%;margin:0 auto 14px;">
+      <canvas id="wheel-canvas" width="300" height="300" style="width:100%;height:auto;display:block;"></canvas>
+      <div style="position:absolute;top:50%;right:2px;transform:translateY(-50%);font-size:1.5rem;color:var(--text);">◄</div>
+    </div>
     <button type="button" class="btn-primary" onclick="spinWheel()">Spin Now</button>
-    <p id="wheel-result" style="font-weight:800;font-size:1.1rem;margin-top:14px;color:var(--primary);"></p>
+    <p id="wheel-result" style="font-weight:800;font-size:1.05rem;margin-top:14px;color:var(--primary);"></p>
   </div>
 </div>
 
 <footer>
   <div class="footer-links">
-    <a href="./pune/index.html">All Pune Neighborhood Guides</a>
-    <a href="./about.html">About &amp; Scoring Methodology</a>
+    <a href="./pune/index.html">Pune Guides</a>
+    <a href="./about.html">About &amp; Methodology</a>
     <a href="./privacy.html">Privacy Policy</a>
     <a href="./disclaimer.html">Disclaimer &amp; Attribution</a>
-    <a href="./contact.html">Contact / Suggest a Spot</a>
+    <a href="./contact.html">Contact</a>
   </div>
-  <p>Find Me A Restaurant • Base map &amp; venue coordinates © OpenStreetMap contributors (ODbL).</p>
+  <p>Find Me A Restaurant • Map &amp; venue data: © OpenStreetMap contributors, Overture Maps Foundation.</p>
 </footer>
 
 <script>
   const PUNE_AREAS = [
-    { name: "All Pune", sub: "Show top matches city-wide", lat: 18.5204, lng: 73.8567 },
+    { name: "All Pune", sub: "Search across every hub", lat: 18.5204, lng: 73.8567 },
     { name: "Koregaon Park", sub: "Lanes 1–7, North Main Rd", lat: 18.5362, lng: 73.8940 },
     { name: "Kalyani Nagar", sub: "Central Ave, Cerebrum", lat: 18.5463, lng: 73.9033 },
     { name: "Viman Nagar & Lohegaon", sub: "Symbiosis, Phoenix, Lohegaon", lat: 18.5679, lng: 73.9143 },
@@ -615,91 +455,392 @@
     { name: "Sinhagad Road", sub: "Hingne, Anand Nagar, Dhayari", lat: 18.4754, lng: 73.8225 }
   ];
 
-  // Offline fallback dataset in case index.html is opened directly via file:// without a server
-  const FALLBACK_RESTAURANTS = [
-    { name: "Sante Spa Cuisine", area: "Koregaon Park", cuisine: "Healthy Continental, Asian", diet: "pure_veg", budget_two: "1200_2500", cost_text: "₹1,600 for two", best_for: ["date", "family"], ambiance_score: 9.5, food_score: 8.9, editorial_note: "Lush garden seating under old banyan trees with creative 100% pure-veg farm-to-table plates." },
-    { name: "Vaishali", area: "FC & JM Road", cuisine: "South Indian, Street Snacks", diet: "pure_veg", budget_two: "under_500", cost_text: "₹400 for two", best_for: ["friends", "family", "solo"], ambiance_score: 7.2, food_score: 9.5, editorial_note: "Pune's legendary FC Road institution for SPDP, Mysore masala dosa, and filter coffee." },
-    { name: "Le Plaisir", area: "Sadashiv Peth & Deccan", cuisine: "European Bistro, Pasta", diet: "both", budget_two: "1200_2500", cost_text: "₹1,400 for two", best_for: ["date", "friends"], ambiance_score: 8.9, food_score: 9.6, editorial_note: "Widely ranked among Pune's best food quality spots—unbeatable handmade pastas and macarons." },
-    { name: "The Urban Foundry", area: "Baner & Balewadi", cuisine: "Modern Indian, Bar Bites", diet: "both", budget_two: "1200_2500", cost_text: "₹1,800 for two", best_for: ["friends", "date"], ambiance_score: 9.2, food_score: 8.8, editorial_note: "Industrial-chic High Street hotspot with creative Indian plates and energetic weekend vibes." },
-    { name: "Dorabjee & Sons", area: "Camp & MG Road", cuisine: "Authentic Parsi, Dhansak", diet: "non_veg_focus", budget_two: "500_1200", cost_text: "₹1,000 for two", best_for: ["family", "friends"], ambiance_score: 7.3, food_score: 9.5, editorial_note: "Running since 1878—unmatched Parsi mutton dhansak, patra ni machhi, and lagan nu custard." },
-    { name: "Exotica", area: "Kalyani Nagar", cuisine: "North Indian, Rooftop", diet: "both", budget_two: "1200_2500", cost_text: "₹1,900 for two", best_for: ["date", "family"], ambiance_score: 9.4, food_score: 8.7, editorial_note: "Breezy 7th-floor rooftop overlooking Kalyani Nagar—popular for romantic dinners." }
+  const ADJACENT_HUBS = {
+    "Koregaon Park": ["Kalyani Nagar", "Camp & MG Road", "Viman Nagar & Lohegaon", "Wanowrie & Fatima Nagar"],
+    "Kalyani Nagar": ["Koregaon Park", "Viman Nagar & Lohegaon", "Kharadi & Wagholi", "Camp & MG Road"],
+    "Viman Nagar & Lohegaon": ["Kalyani Nagar", "Kharadi & Wagholi", "Koregaon Park", "Hadapsar & Magarpatta"],
+    "Kharadi & Wagholi": ["Viman Nagar & Lohegaon", "Kalyani Nagar", "Hadapsar & Magarpatta"],
+    "FC & JM Road": ["Sadashiv Peth & Deccan", "Aundh", "Kothrud & Karve Nagar", "Camp & MG Road"],
+    "Sadashiv Peth & Deccan": ["FC & JM Road", "Kothrud & Karve Nagar", "Bibwewadi & Satara Road", "Camp & MG Road"],
+    "Kothrud & Karve Nagar": ["Bavdhan & Paud Road", "Sadashiv Peth & Deccan", "FC & JM Road", "Sinhagad Road"],
+    "Bavdhan & Paud Road": ["Kothrud & Karve Nagar", "Baner & Balewadi", "Aundh", "Sinhagad Road"],
+    "Baner & Balewadi": ["Aundh", "Wakad & Hinjawadi", "Bavdhan & Paud Road", "Pimpri-Chinchwad (PCMC)"],
+    "Aundh": ["Baner & Balewadi", "FC & JM Road", "Pimpri-Chinchwad (PCMC)", "Wakad & Hinjawadi"],
+    "Wakad & Hinjawadi": ["Baner & Balewadi", "Pimpri-Chinchwad (PCMC)", "Aundh", "Bavdhan & Paud Road"],
+    "Pimpri-Chinchwad (PCMC)": ["Wakad & Hinjawadi", "Aundh", "Baner & Balewadi"],
+    "Camp & MG Road": ["Koregaon Park", "Wanowrie & Fatima Nagar", "Sadashiv Peth & Deccan", "Hadapsar & Magarpatta"],
+    "Hadapsar & Magarpatta": ["Wanowrie & Fatima Nagar", "Kharadi & Wagholi", "Koregaon Park", "Kondhwa & NIBM"],
+    "Kondhwa & NIBM": ["Wanowrie & Fatima Nagar", "Bibwewadi & Satara Road", "Hadapsar & Magarpatta", "Camp & MG Road"],
+    "Wanowrie & Fatima Nagar": ["Camp & MG Road", "Hadapsar & Magarpatta", "Kondhwa & NIBM", "Koregaon Park"],
+    "Bibwewadi & Satara Road": ["Sadashiv Peth & Deccan", "Kondhwa & NIBM", "Sinhagad Road", "Camp & MG Road"],
+    "Sinhagad Road": ["Kothrud & Karve Nagar", "Bibwewadi & Satara Road", "Sadashiv Peth & Deccan", "Bavdhan & Paud Road"]
+  };
+
+  const VENUE_TYPE_OPTIONS = [
+    { value: "Restaurant", title: "Sit-Down Restaurant", sub: "Full-service dining & family tables" },
+    { value: "Cafe", title: "Cafe / Tea / Coffee", sub: "Coffee, chai & casual meetups" },
+    { value: "Quick Bite", title: "Quick Bite / Deli / Juice", sub: "Fast food, rolls & snack counters" },
+    { value: "Pub & Bar", title: "Pub, Bar & Brewery", sub: "Craft beer, drinks & group nights" },
+    { value: "Bakery", title: "Bakery & Patisserie", sub: "Breads, cakes & pastries" },
+    { value: "Sweet Shop", title: "Sweet Shop / Mithai", sub: "Traditional sweets & confectionery" },
+    { value: "Ice Cream & Desserts", title: "Ice Cream & Desserts", sub: "Gelato, parlors & sweet treats" },
+    { value: "Food Court", title: "Food Court", sub: "Mall & multi-vendor plazas" }
   ];
+
+  const CRAVING_GROUPS = [
+    { value: "indian", title: "Indian & Thali", sub: "North Indian, Mughlai, tandoori", keywords: ["indian", "north indian", "mughlai", "punjabi", "thali", "tandoori", "curry", "kebab"] },
+    { value: "maharashtrian", title: "Maharashtrian & Local", sub: "Misal, regional, Malvani", keywords: ["maharashtrian", "marathi", "misal", "vada", "pav", "regional", "malvani", "konkani"] },
+    { value: "south_indian", title: "South Indian", sub: "Dosa, idli, Udupi, tiffin", keywords: ["south indian", "dosa", "idli", "udupi", "tiffin", "kerala", "tamil", "andhra"] },
+    { value: "biryani", title: "Biryani, Kebabs & Rolls", sub: "Hyderabadi, Awadhi, wraps", keywords: ["biryani", "hyderabadi", "awadhi", "kebab", "rolls", "roll"] },
+    { value: "seafood", title: "Seafood & Coastal", sub: "Coastal, fish, Goan, Malvani", keywords: ["seafood", "fish", "coastal", "konkani", "malvani", "goan", "mangalorean"] },
+    { value: "chinese", title: "Chinese & Asian", sub: "Noodles, momos, Thai, Japanese", keywords: ["chinese", "asian", "noodle", "noodles", "momo", "momos", "thai", "japanese", "sushi", "korean", "pan asian", "tibetan"] },
+    { value: "italian", title: "Pizza & Italian", sub: "Pizza, pasta, Mediterranean", keywords: ["italian", "pizza", "pasta", "mediterranean"] },
+    { value: "fast_food", title: "Burgers & Street Food", sub: "Burgers, chaat, sandwiches", keywords: ["burger", "burgers", "fast food", "sandwich", "sandwiches", "american", "fries", "shawarma", "wrap", "wraps", "street food", "chaat", "snack", "snacks"] },
+    { value: "coffee", title: "Coffee, Chai & Shakes", sub: "Espresso, tea, juices", keywords: ["coffee", "cafe", "tea", "chai", "beverage", "beverages", "juice", "shake", "shakes", "bubble tea", "espresso"] },
+    { value: "bakery", title: "Bakery & Desserts", sub: "Cakes, pastries, ice cream", keywords: ["bakery", "cake", "cakes", "pastry", "dessert", "desserts", "ice cream", "gelato", "sweet", "sweets", "waffle", "chocolate", "patisserie", "mithai", "donut"] },
+    { value: "continental", title: "Continental & Bistro", sub: "European, Mexican, salads", keywords: ["continental", "european", "bistro", "french", "steak", "steakhouse", "mexican", "middle eastern", "lebanese", "healthy", "salad"] }
+  ];
+
+  const MUST_HAVE_DEFS = [
+    { key: "open_now", title: "Open right now", sub: "Matches Pune IST opening hours", alwaysShow: true },
+    { key: "local_only", title: "Local independent only", sub: "Skips mapped chain brands", alwaysShow: true },
+    { key: "outdoor_seating", title: "Outdoor seating", sub: "Garden, patio, or terrace", alwaysShow: true },
+    { key: "takeaway", title: "Takeaway", sub: "Pick-up available", alwaysShow: true },
+    { key: "delivery", title: "Delivery", sub: "Delivery tagged", alwaysShow: true },
+    { key: "wheelchair", title: "Wheelchair accessible", sub: "Accessible entrance tagged", alwaysShow: true },
+    { key: "air_conditioning", title: "Air-conditioned", sub: "AC explicitly tagged", alwaysShow: false },
+    { key: "wifi", title: "Wi-Fi", sub: "Public Wi-Fi tagged", alwaysShow: false },
+    { key: "laptop_ok", title: "Laptop-friendly", sub: "Laptops explicitly allowed", alwaysShow: false },
+    { key: "sockets", title: "Power sockets", sub: "Wall charging outlets tagged", alwaysShow: false },
+    { key: "reservation", title: "Reservations", sub: "Table booking tagged", alwaysShow: false },
+    { key: "upi", title: "UPI accepted", sub: "UPI payment tagged", alwaysShow: false },
+    { key: "menu_url", title: "Has menu link", sub: "Direct official menu URL", alwaysShow: false }
+  ];
+
+  // Minimal offline fallback used only when opened directly via file:// without a server
+  const FALLBACK_RESTAURANTS = [
+    { name: "Vaishali", area: "FC & JM Road", venue_type: "Restaurant", cuisine: "South Indian", outdoor_seating: true, opening_hours: "Mo-Su 07:00-23:00" },
+    { name: "Goodluck Cafe", area: "FC & JM Road", venue_type: "Cafe", cuisine: "Irani, Tea & Chai", takeaway: true },
+    { name: "Kayani Bakery", area: "Camp & MG Road", venue_type: "Bakery", cuisine: "Bakery, Cakes", takeaway: true },
+    { name: "Sante Spa Cuisine", area: "Koregaon Park", venue_type: "Restaurant", cuisine: "Healthy, Continental", outdoor_seating: true },
+    { name: "Le Plaisir", area: "Sadashiv Peth & Deccan", venue_type: "Cafe", cuisine: "European, Pasta, Desserts" }
+  ];
+
+  const TARGET_RESULTS = 5;
+  const GENERIC_CUISINES = new Set(["restaurant", "food court", "quick bite", "pub & bar", "bakery", "sweet shop", "cafe", "ice cream & desserts"]);
+  const DAY_INDEX = { su: 0, sun: 0, mo: 1, mon: 1, tu: 2, tue: 2, we: 3, wed: 3, th: 4, thu: 4, fr: 5, fri: 5, sa: 6, sat: 6 };
 
   let RESTAURANTS = [];
   let currentStep = 0;
   let topMatchesCache = [];
+  let explorerLimit = 24;
+  let activePresets = new Set();
 
   const answers = {
     area: "All Pune",
-    companion: "friends",
-    diet: "all",
-    budget: "500_1200",
-    priority: "balanced"
+    types: [],
+    cuisines: [],
+    mustHaves: []
   };
 
-  const STEPS = [
-    {
-      key: "area",
-      title: "Step 1: Which Pune neighborhood?",
-      options: PUNE_AREAS.map(a => ({ value: a.name, title: a.name, sub: a.sub }))
-    },
-    {
-      key: "companion",
-      title: "Step 2: Who are you going with?",
-      options: [
-        { value: "date", title: "💑 First Date / Romantic", sub: "Cozy tables, great lighting & vibe" },
-        { value: "family", title: "👨‍👩‍👧‍👦 Family & Elders", sub: "Comfortable seating & reliable service" },
-        { value: "friends", title: "🍻 Friends / Hangout", sub: "Shareable platters & lively atmosphere" },
-        { value: "solo", title: "🎧 Solo / Quick Bite", sub: "Fast service, coffee or counter seating" }
-      ]
-    },
-    {
-      key: "diet",
-      title: "Step 3: Dietary rule (Strict Filter)",
-      options: [
-        { value: "pure_veg", title: "🟢 100% Pure Veg Only", sub: "Strictly hides mixed-kitchen venues" },
-        { value: "both", title: "🟡 Veg & Non-Veg Both", sub: "Great options for mixed groups" },
-        { value: "non_veg_focus", title: "🔴 Hardcore Non-Veg / Grill", sub: "Biryani, Parsi, seafood & kebabs" },
-        { value: "all", title: "✨ Anything Works", sub: "Show all dietary categories" }
-      ]
-    },
-    {
-      key: "budget",
-      title: "Step 4: Target budget for two people?",
-      options: [
-        { value: "under_500", title: "💸 Under ₹500", sub: "Misal, South Indian, Irani cafes" },
-        { value: "500_1200", title: "💵 ₹500 – ₹1,200", sub: "Casual dining, thalis & cafes" },
-        { value: "1200_2500", title: "💳 ₹1,200 – ₹2,500", sub: "Rooftops, bistros & High Street" },
-        { value: "above_2500", title: "🥂 ₹2,500+", sub: "5-star buffets & luxury dining" }
-      ]
-    },
-    {
-      key: "priority",
-      title: "Step 5: What matters most tonight?",
-      options: [
-        { value: "ambiance", title: "📸 Aesthetic Ambiance", sub: "Rooftops, garden decor & photos" },
-        { value: "food", title: "🔥 Pure Food Taste", sub: "Iconic local legends & flavor first" },
-        { value: "balanced", title: "⚖️ Balanced (Both)", sub: "Equal weight to taste and setting" }
-      ]
+  function getPuneNow() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(new Date());
+    const map = {};
+    parts.forEach(p => { map[p.type] = p.value; });
+    const day = DAY_INDEX[(map.weekday || "").toLowerCase().slice(0, 3)];
+    const hour = parseInt(map.hour, 10) % 24;
+    const min = parseInt(map.minute, 10);
+    return { day: Number.isFinite(day) ? day : new Date().getDay(), min: hour * 60 + min };
+  }
+
+  function expandDaySpec(spec) {
+    const days = new Set();
+    const s = spec.toLowerCase().replace(/\bdaily\b/g, "mo-su").replace(/\s+/g, "");
+    if (!s) return null;
+    for (const part of s.split(",")) {
+      if (part.includes("-")) {
+        const [a, b] = part.split("-");
+        const d1 = DAY_INDEX[a.slice(0, 3)] ?? DAY_INDEX[a.slice(0, 2)];
+        const d2 = DAY_INDEX[b.slice(0, 3)] ?? DAY_INDEX[b.slice(0, 2)];
+        if (d1 === undefined || d2 === undefined) return null;
+        let cur = d1;
+        for (let i = 0; i < 7; i++) {
+          days.add(cur);
+          if (cur === d2) break;
+          cur = (cur + 1) % 7;
+        }
+      } else {
+        const d = DAY_INDEX[part.slice(0, 3)] ?? DAY_INDEX[part.slice(0, 2)];
+        if (d === undefined) return null;
+        days.add(d);
+      }
     }
-  ];
+    return days;
+  }
+
+  function parseMinuteToken(tok) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(tok);
+    if (!m) return null;
+    const h = parseInt(m[1], 10);
+    const mi = parseInt(m[2], 10);
+    if (h > 26 || mi > 59) return null;
+    return h * 60 + mi;
+  }
+
+  // Returns true (open), false (closed), or null (ambiguous/unparseable — never guess)
+  function evaluateOpeningHours(ohStr, puneNow) {
+    if (!ohStr || typeof ohStr !== "string") return null;
+    const cleaned = ohStr.trim();
+    if (!cleaned) return null;
+    if (/^24\s*\/\s*7$/i.test(cleaned)) return true;
+    if (/\b(sunrise|sunset|dawn|dusk|easter|unknown)\b/i.test(cleaned)) return null;
+
+    const rules = cleaned.split(";").map(s => s.trim()).filter(Boolean);
+    if (!rules.length) return null;
+
+    const today = puneNow.day;
+    const yesterday = (today + 6) % 7;
+    const nowMin = puneNow.min;
+    let state = null;
+    let parsedAny = false;
+
+    for (const rule of rules) {
+      if (/^(ph|sh)\b/i.test(rule)) continue;
+      let dayPart = "";
+      let timePart = rule;
+
+      const timeStartMatch = rule.match(/(\d{1,2}:\d{2}|\boff\b|\bclosed\b|\bopen\b)/i);
+      if (!timeStartMatch) continue;
+      const idx = timeStartMatch.index;
+      if (idx > 0) {
+        dayPart = rule.slice(0, idx).trim();
+        timePart = rule.slice(idx).trim();
+      }
+
+      const days = dayPart ? expandDaySpec(dayPart) : new Set([0, 1, 2, 3, 4, 5, 6]);
+      if (!days) continue;
+
+      if (/^(off|closed)$/i.test(timePart)) {
+        parsedAny = true;
+        if (days.has(today)) state = false;
+        continue;
+      }
+      if (/^open$/i.test(timePart)) {
+        parsedAny = true;
+        if (days.has(today)) state = true;
+        continue;
+      }
+
+      const ranges = timePart.split(",").map(r => r.trim()).filter(Boolean);
+      let ruleValid = false;
+      let matchedOpen = false;
+      for (const rng of ranges) {
+        const pair = rng.split("-").map(x => x.trim());
+        if (pair.length !== 2) continue;
+        const start = parseMinuteToken(pair[0]);
+        let end = parseMinuteToken(pair[1]);
+        if (start === null || end === null) continue;
+        ruleValid = true;
+        if (end === 0 && start > 0) end = 1440;
+
+        if (end > start) {
+          if (days.has(today) && nowMin >= start && nowMin < end) matchedOpen = true;
+        } else if (end < start) {
+          if (days.has(today) && nowMin >= start) matchedOpen = true;
+          if (days.has(yesterday) && nowMin < end) matchedOpen = true;
+        } else {
+          if (days.has(today)) matchedOpen = true;
+        }
+      }
+      if (ruleValid) {
+        parsedAny = true;
+        if (days.has(today) || days.has(yesterday)) {
+          if (matchedOpen) state = true;
+          else if (days.has(today)) state = false;
+        }
+      }
+    }
+    return parsedAny ? state : null;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeExternalUrl(url) {
+    if (typeof url === "string" && (url.startsWith("https://") || url.startsWith("http://"))) {
+      return url;
+    }
+    return null;
+  }
+
+  function socialLabel(url) {
+    const low = url.toLowerCase();
+    if (low.includes("instagram.com")) return "Instagram";
+    if (low.includes("facebook.com")) return "Facebook";
+    return "Social";
+  }
+
+  function hasSpecificCuisine(r) {
+    const c = (r.cuisine || "").trim().toLowerCase();
+    return Boolean(c) && c !== (r.venue_type || "").toLowerCase() && !GENERIC_CUISINES.has(c);
+  }
+
+  function completenessScore(r) {
+    const keys = [
+      "opening_hours", "address", "phone", "website", "menu_url", "social", "brand",
+      "outdoor_seating", "takeaway", "delivery", "wheelchair", "air_conditioning",
+      "wifi", "laptop_ok", "sockets", "reservation", "upi", "microbrewery"
+    ];
+    let score = keys.reduce((acc, k) => acc + (r[k] ? 1 : 0), 0);
+    if (hasSpecificCuisine(r)) score += 1;
+    return score;
+  }
+
+  function matchesKeyword(text, kw) {
+    const escKw = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${escKw}([^a-z0-9]|$)`, "i").test(text);
+  }
+
+  function matchesCraving(r, cravingVal) {
+    const grp = CRAVING_GROUPS.find(g => g.value === cravingVal);
+    if (!grp) return false;
+    const raw = (r.cuisine || "").toLowerCase();
+    if (!raw || (GENERIC_CUISINES.has(raw) && !["bakery", "coffee"].includes(cravingVal))) return false;
+    return grp.keywords.some(k => matchesKeyword(raw, k));
+  }
+
+  function checkMustHave(r, key) {
+    if (key === "open_now") return r._openNow;
+    if (key === "local_only") return !r.brand;
+    return r[key] ? true : null;
+  }
+
+  function countForMustHave(key) {
+    if (key === "open_now") return RESTAURANTS.filter(r => r._openNow === true).length;
+    if (key === "local_only") return RESTAURANTS.filter(r => !r.brand).length;
+    return RESTAURANTS.filter(r => Boolean(r[key])).length;
+  }
+
+  function countForCraving(val) {
+    return RESTAURANTS.filter(r => matchesCraving(r, val)).length;
+  }
+
+  function getSteps() {
+    const mustOpts = MUST_HAVE_DEFS
+      .map(d => ({ ...d, count: countForMustHave(d.key) }))
+      .filter(d => d.alwaysShow || d.count > 0)
+      .map(d => ({
+        value: d.key,
+        title: d.title,
+        sub: `${d.sub} (${d.count} mapped)`
+      }));
+
+    const cravingOpts = CRAVING_GROUPS
+      .map(g => ({ ...g, count: countForCraving(g.value) }))
+      .filter(g => g.count > 0)
+      .map(g => ({
+        value: g.value,
+        title: g.title,
+        sub: `${g.sub} (${g.count} spots)`
+      }));
+
+    return [
+      {
+        key: "area",
+        multi: false,
+        title: "Step 1: Which Pune neighborhood?",
+        hint: "Select 1 hub (or All Pune). Worth 30 match points when narrowed.",
+        options: PUNE_AREAS.map(a => ({
+          value: a.name,
+          title: a.name,
+          sub: a.name === "All Pune"
+            ? `${RESTAURANTS.length} mapped eateries`
+            : `${a.sub} (${RESTAURANTS.filter(r => r.area === a.name).length} mapped)`
+        }))
+      },
+      {
+        key: "types",
+        multi: true,
+        title: "Step 2: What kind of place?",
+        hint: "Pick 1 or more venue types—or skip for Any. Worth 25 match points.",
+        options: VENUE_TYPE_OPTIONS.map(t => ({
+          value: t.value,
+          title: t.title,
+          sub: `${t.sub} (${RESTAURANTS.filter(r => (r.venue_type || "Restaurant") === t.value).length})`
+        }))
+      },
+      {
+        key: "cuisines",
+        multi: true,
+        title: "Step 3: What cuisine are you craving?",
+        hint: "Pick 1 or more cuisines—or skip to Surprise Me. Worth 30 match points.",
+        options: cravingOpts
+      },
+      {
+        key: "mustHaves",
+        multi: true,
+        title: "Step 4: Practical must-haves?",
+        hint: "Optional checkboxes (15 pts split evenly). Missing open-data tags show as 'Not listed'.",
+        options: mustOpts
+      }
+    ];
+  }
+
+  function refreshOpenNowCache() {
+    const now = getPuneNow();
+    RESTAURANTS.forEach(r => {
+      r._openNow = evaluateOpeningHours(r.opening_hours, now);
+    });
+  }
 
   async function initData() {
     try {
       const response = await fetch("./pune-restaurants.json");
-      if (!response.ok) throw new Error("JSON file not found");
+      if (!response.ok) throw new Error("JSON unavailable");
       RESTAURANTS = await response.json();
     } catch (err) {
       RESTAURANTS = FALLBACK_RESTAURANTS;
     }
 
+    refreshOpenNowCache();
+
     const areaSelect = document.getElementById("filter-area");
-    const uniqueAreas = [...new Set(RESTAURANTS.map(r => r.area))].sort();
-    uniqueAreas.forEach(area => {
+    [...new Set(RESTAURANTS.map(r => r.area))].sort().forEach(area => {
       const opt = document.createElement("option");
       opt.value = area;
       opt.textContent = area;
       areaSelect.appendChild(opt);
+    });
+
+    const typeSelect = document.getElementById("filter-type");
+    [...new Set(RESTAURANTS.map(r => r.venue_type || "Restaurant"))].sort().forEach(vType => {
+      const opt = document.createElement("option");
+      opt.value = vType;
+      opt.textContent = vType;
+      typeSelect.appendChild(opt);
+    });
+
+    const cuisineSelect = document.getElementById("filter-cuisine");
+    CRAVING_GROUPS.forEach(g => {
+      const cnt = countForCraving(g.value);
+      if (cnt > 0) {
+        const opt = document.createElement("option");
+        opt.value = g.value;
+        opt.textContent = `${g.title} (${cnt})`;
+        cuisineSelect.appendChild(opt);
+      }
     });
 
     renderStep();
@@ -707,36 +848,60 @@
   }
 
   function renderStep() {
-    const step = STEPS[currentStep];
+    const steps = getSteps();
+    const step = steps[currentStep];
     document.getElementById("step-title").textContent = step.title;
-    document.getElementById("step-count").textContent = `${currentStep + 1} of ${STEPS.length}`;
-    document.getElementById("progress-fill").style.width = `${((currentStep + 1) / STEPS.length) * 100}%`;
+    document.getElementById("step-hint").textContent = step.hint;
+    document.getElementById("step-count").textContent = `${currentStep + 1} of ${steps.length}`;
+    document.getElementById("progress-fill").style.width = `${((currentStep + 1) / steps.length) * 100}%`;
     document.getElementById("gps-btn").style.display = currentStep === 0 ? "inline-block" : "none";
+    document.getElementById("clear-step-btn").style.display = step.multi ? "inline-block" : "none";
 
     const container = document.getElementById("options-container");
     container.innerHTML = "";
     step.options.forEach(opt => {
+      const isSelected = step.multi
+        ? answers[step.key].includes(opt.value)
+        : answers[step.key] === opt.value;
+
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "opt-btn" + (answers[step.key] === opt.value ? " selected" : "");
-      btn.innerHTML = `<span class="opt-title">${opt.title}</span><span class="opt-sub">${opt.sub}</span>`;
+      btn.className = "opt-btn" + (isSelected ? " selected" : "");
+      btn.innerHTML = `<span class="opt-title">${escapeHtml(opt.title)}</span><span class="opt-sub">${escapeHtml(opt.sub)}</span>`;
       btn.onclick = () => {
-        answers[step.key] = opt.value;
-        renderStep();
-        setTimeout(() => {
-          if (currentStep < STEPS.length - 1) nextStep();
-          else calculateMatches();
-        }, 160);
+        if (step.multi) {
+          const arr = answers[step.key];
+          const idx = arr.indexOf(opt.value);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(opt.value);
+          renderStep();
+        } else {
+          answers[step.key] = opt.value;
+          renderStep();
+          setTimeout(() => {
+            if (currentStep < steps.length - 1) nextStep();
+            else calculateMatches();
+          }, 160);
+        }
       };
       container.appendChild(btn);
     });
 
     document.getElementById("prev-btn").disabled = currentStep === 0;
-    document.getElementById("next-btn").textContent = currentStep === STEPS.length - 1 ? "Show My Matches ✨" : "Next →";
+    document.getElementById("next-btn").textContent = currentStep === steps.length - 1 ? "Show 5 Matches" : "Next →";
+  }
+
+  function clearCurrentStep() {
+    const step = getSteps()[currentStep];
+    if (step.multi) {
+      answers[step.key] = [];
+      nextStep();
+    }
   }
 
   function nextStep() {
-    if (currentStep < STEPS.length - 1) {
+    const total = getSteps().length;
+    if (currentStep < total - 1) {
       currentStep++;
       renderStep();
     } else {
@@ -778,148 +943,359 @@
         renderStep();
       },
       () => {
-        btn.textContent = "📍 Use My GPS";
-        alert("Could not access GPS. Please tap your neighborhood manually.");
+        btn.textContent = "Use My GPS";
+        alert("Could not access GPS. Please pick your neighborhood manually.");
       }
     );
+  }
+
+  function scoreCandidate(r, tierNote) {
+    let earned = 0;
+    let maxPts = 0;
+    const pills = [];
+
+    // Q1: Area (30 pts)
+    if (answers.area !== "All Pune") {
+      maxPts += 30;
+      const adj = ADJACENT_HUBS[answers.area] || [];
+      if (r.area === answers.area) {
+        earned += 30;
+        pills.push({ cls: "fit-yes", txt: `✓ ${r.area}` });
+      } else if (adj.includes(r.area)) {
+        earned += 15;
+        pills.push({ cls: "fit-part", txt: `~ Nearby: ${r.area}` });
+      } else {
+        earned += 5;
+        pills.push({ cls: "fit-part", txt: `~ ${r.area}` });
+      }
+    }
+
+    // Q2: Venue Type (25 pts)
+    if (answers.types.length > 0) {
+      maxPts += 25;
+      const vt = r.venue_type || "Restaurant";
+      if (answers.types.includes(vt)) {
+        earned += 25;
+        pills.push({ cls: "fit-yes", txt: `✓ ${vt}` });
+      } else {
+        pills.push({ cls: "fit-part", txt: `~ ${vt}` });
+      }
+    }
+
+    // Q3: Cuisine (30 pts)
+    if (answers.cuisines.length > 0) {
+      maxPts += 30;
+      const matchedGrp = answers.cuisines.find(c => matchesCraving(r, c));
+      if (matchedGrp) {
+        const gObj = CRAVING_GROUPS.find(g => g.value === matchedGrp);
+        earned += 30;
+        pills.push({ cls: "fit-yes", txt: `✓ ${gObj ? gObj.title : matchedGrp}` });
+      } else if (!hasSpecificCuisine(r)) {
+        pills.push({ cls: "fit-na", txt: "? Cuisine not listed" });
+      } else {
+        pills.push({ cls: "fit-part", txt: `~ ${r.cuisine.slice(0, 24)}` });
+      }
+    }
+
+    // Q4: Practical Must-Haves (15 pts split evenly)
+    if (answers.mustHaves.length > 0) {
+      maxPts += 15;
+      const perItem = 15 / answers.mustHaves.length;
+      answers.mustHaves.forEach(k => {
+        const def = MUST_HAVE_DEFS.find(d => d.key === k);
+        const label = def ? def.title : k;
+        const res = checkMustHave(r, k);
+        if (res === true) {
+          earned += perItem;
+          pills.push({ cls: "fit-yes", txt: `✓ ${label}` });
+        } else if (res === false) {
+          const missTxt = k === "open_now" ? "Closed now" : k === "local_only" ? "Chain brand" : label;
+          pills.push({ cls: "fit-part", txt: `✕ ${missTxt}` });
+        } else {
+          pills.push({ cls: "fit-na", txt: `? ${label} unlisted` });
+        }
+      });
+    }
+
+    const matchPct = maxPts > 0 ? Math.round((earned / maxPts) * 100) : null;
+    return {
+      ...r,
+      _matchPct: matchPct,
+      _pills: pills,
+      _altNote: tierNote
+    };
   }
 
   function calculateMatches() {
-    let pool = [...RESTAURANTS];
+    refreshOpenNowCache();
 
-    // Hard Dietary Gate
-    if (answers.diet === "pure_veg") {
-      pool = pool.filter(r => r.diet === "pure_veg");
-    } else if (answers.diet === "non_veg_focus") {
-      pool = pool.filter(r => r.diet === "non_veg_focus" || r.diet === "both");
-    }
+    const chosenArea = answers.area;
+    const adjAreas = chosenArea !== "All Pune" ? (ADJACENT_HUBS[chosenArea] || []) : [];
+    const hasTypes = answers.types.length > 0;
+    const typeMatch = r => !hasTypes || answers.types.includes(r.venue_type || "Restaurant");
 
-    // Area Filter (fallback to city-wide if area has fewer than 2 matches)
-    if (answers.area !== "All Pune") {
-      const localPool = pool.filter(r => r.area === answers.area);
-      if (localPool.length >= 2) pool = localPool;
-    }
-
-    const budgetOrder = ["under_500", "500_1200", "1200_2500", "above_2500"];
-    const targetIdx = budgetOrder.indexOf(answers.budget);
-
-    const scored = pool.map(r => {
-      let score = 50;
-
-      // Companion fit (+20)
-      if (r.best_for && r.best_for.includes(answers.companion)) score += 20;
-
-      // Budget proximity (+15 exact, +7 adjacent)
-      const rIdx = budgetOrder.indexOf(r.budget_two);
-      const diff = Math.abs(targetIdx - rIdx);
-      if (diff === 0) score += 15;
-      else if (diff === 1) score += 7;
-
-      // Diet exact match bonus (+5)
-      if (answers.diet !== "all" && r.diet === answers.diet) score += 5;
-
-      // Priority weighting (+10 max)
-      if (answers.priority === "ambiance") {
-        score += (r.ambiance_score - 5) * 2.2;
-      } else if (answers.priority === "food") {
-        score += (r.food_score - 5) * 2.2;
-      } else {
-        score += (((r.ambiance_score + r.food_score) / 2) - 5) * 2.0;
+    const tiers = [
+      {
+        note: null,
+        filter: r => (chosenArea === "All Pune" || r.area === chosenArea) && typeMatch(r)
       }
+    ];
+    if (hasTypes) {
+      tiers.push({
+        note: "Close Alternative — Different venue type in your area",
+        filter: r => (chosenArea === "All Pune" || r.area === chosenArea) && !typeMatch(r)
+      });
+    }
+    if (chosenArea !== "All Pune" && adjAreas.length) {
+      tiers.push({
+        note: "Close Alternative — Nearby Pune hub (matching type)",
+        filter: r => adjAreas.includes(r.area) && typeMatch(r)
+      });
+      if (hasTypes) {
+        tiers.push({
+          note: "Close Alternative — Nearby Pune hub & venue type",
+          filter: r => adjAreas.includes(r.area) && !typeMatch(r)
+        });
+      }
+    }
+    if (chosenArea !== "All Pune") {
+      tiers.push({
+        note: "Close Alternative — Wider Pune (matching type)",
+        filter: r => r.area !== chosenArea && !adjAreas.includes(r.area) && typeMatch(r)
+      });
+      if (hasTypes) {
+        tiers.push({
+          note: "Close Alternative — Wider Pune",
+          filter: r => r.area !== chosenArea && !adjAreas.includes(r.area) && !typeMatch(r)
+        });
+      }
+    }
 
-      const matchPct = Math.min(99, Math.max(62, Math.round(score)));
-      return { ...r, matchPct };
-    });
+    const picked = [];
+    const seen = new Set();
 
-    scored.sort((a, b) => b.matchPct - a.matchPct);
-    topMatchesCache = scored.slice(0, 3);
+    for (const tier of tiers) {
+      if (picked.length >= TARGET_RESULTS) break;
+      const scored = RESTAURANTS
+        .filter(tier.filter)
+        .filter(r => !seen.has(`${r.name}|${r.area}`))
+        .map(r => scoreCandidate(r, tier.note));
+
+      scored.sort((a, b) =>
+        ((b._matchPct ?? -1) - (a._matchPct ?? -1)) ||
+        ((b.curated ? 1 : 0) - (a.curated ? 1 : 0)) ||
+        (completenessScore(b) - completenessScore(a)) ||
+        a.name.localeCompare(b.name)
+      );
+
+      for (const item of scored) {
+        if (picked.length >= TARGET_RESULTS) break;
+        const k = `${item.name}|${item.area}`;
+        if (!seen.has(k)) {
+          seen.add(k);
+          picked.push(item);
+        }
+      }
+    }
+
+    topMatchesCache = picked;
+    const exactCount = picked.filter(p => !p._altNote).length;
+    const altCount = picked.length - exactCount;
 
     const resultsSec = document.getElementById("results-section");
     resultsSec.style.display = "block";
-    document.getElementById("results-heading").textContent = `Top ${topMatchesCache.length} Matches in ${answers.area}`;
-    document.getElementById("results-sub").textContent = `Tailored for ${answers.companion.toUpperCase()} • Priority: ${answers.priority.toUpperCase()}`;
+    document.getElementById("results-heading").textContent =
+      picked.length ? `Top ${picked.length} Pune Matches` : "No Matching Spots Found";
 
-    const grid = document.getElementById("top-matches-grid");
-    grid.innerHTML = topMatchesCache.map(r => buildCardHTML(r, true)).join("");
+    const subBits = [];
+    if (exactCount > 0) subBits.push(`${exactCount} exact area/type ${exactCount === 1 ? "match" : "matches"}`);
+    if (altCount > 0) subBits.push(`${altCount} labeled Close ${altCount === 1 ? "Alternative" : "Alternatives"} to complete your shortlist`);
+    document.getElementById("results-sub").textContent = subBits.join(" • ") || "Try widening one filter.";
+
+    const shareAllBtn = document.getElementById("share-all-wa");
+    if (picked.length) {
+      const lines = picked.map((r, i) => {
+        const pct = r._matchPct !== null ? `${r._matchPct}% Match` : "Complete Listing";
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + " " + r.area + " Pune")}`;
+        return `${i + 1}. ${r.name} (${r.area}) — ${pct}\n${mapsUrl}`;
+      });
+      shareAllBtn.textContent = `Share ${picked.length} on WhatsApp`;
+      shareAllBtn.href = `https://wa.me/?text=${encodeURIComponent("Our top Pune restaurant picks from findmearestaurant.in:\n\n" + lines.join("\n\n"))}`;
+      shareAllBtn.style.display = "inline-flex";
+    } else {
+      shareAllBtn.style.display = "none";
+    }
+
+    document.getElementById("wheel-open-btn").style.display = picked.length >= 2 ? "inline-block" : "none";
+    document.getElementById("top-matches-grid").innerHTML = picked.length
+      ? picked.map(r => buildCardHTML(r, true)).join("")
+      : `<p style="color:var(--muted);">No venues matched those filters. Try resetting one choice.</p>`;
+
     resultsSec.scrollIntoView({ behavior: "smooth" });
   }
 
-  function buildCardHTML(r, showMatch) {
-    const dietBadge = r.diet === "pure_veg"
-      ? `<span class="diet-tag diet-veg">🟢 100% Pure Veg</span>`
-      : r.diet === "non_veg_focus"
-      ? `<span class="diet-tag diet-nonveg">🔴 Non-Veg &amp; Grill</span>`
-      : `<span class="diet-tag diet-both">🟡 Veg &amp; Non-Veg</span>`;
+  function buildCardHTML(r, isQuizResult) {
+    const safeName = escapeHtml(r.name);
+    const safeArea = escapeHtml(r.area);
+    const safeType = escapeHtml(r.venue_type || "Restaurant");
+    const safeCuisine = escapeHtml(r.cuisine || r.venue_type || "Restaurant");
 
-    const mapsUrl = r.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + " " + r.area + " Pune")}`;
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + " " + r.area + " Pune")}`;
+    const website = safeExternalUrl(r.website);
+    const menuUrl = safeExternalUrl(r.menu_url);
+    const socialUrl = safeExternalUrl(r.social);
 
-    const waText = encodeURIComponent(
-      `🍽️ Find Me A Restaurant Match (${r.matchPct || 92}%): *${r.name}* (${r.area}) — ${r.cost_text}. ${r.editorial_note} Check it out: ${mapsUrl}`
-    );
+    const waText = encodeURIComponent(`Check out ${r.name} (${r.area}, Pune) on Find Me A Restaurant: ${mapsUrl}`);
+
+    const chips = [`<span class="tag">${safeType}</span>`];
+    if (r.curated) chips.unshift(`<span class="tag tag-editor">Editor-Verified</span>`);
+    if (r._openNow === true) chips.push(`<span class="tag tag-open">Open now</span>`);
+    else if (r._openNow === false) chips.push(`<span class="tag tag-closed">Closed now</span>`);
+    if (r.brand) chips.push(`<span class="tag">Chain</span>`);
+    if (r.outdoor_seating) chips.push(`<span class="tag">Outdoor</span>`);
+    if (r.air_conditioning) chips.push(`<span class="tag">AC</span>`);
+    if (r.wifi) chips.push(`<span class="tag">Wi-Fi</span>`);
+    if (r.laptop_ok) chips.push(`<span class="tag">Laptop-friendly</span>`);
+    if (r.sockets) chips.push(`<span class="tag">Sockets</span>`);
+    if (r.reservation) chips.push(`<span class="tag">Reservations</span>`);
+    if (r.upi) chips.push(`<span class="tag">UPI</span>`);
+    if (r.takeaway) chips.push(`<span class="tag">Takeaway</span>`);
+    if (r.delivery) chips.push(`<span class="tag">Delivery</span>`);
+    if (r.wheelchair) chips.push(`<span class="tag">Wheelchair</span>`);
+    if (r.microbrewery) chips.push(`<span class="tag">Microbrewery</span>`);
+
+    const metaLines = [];
+    if (r.cuisine && r.cuisine !== r.venue_type) metaLines.push(`<div class="meta-line"><strong>Cuisine:</strong> ${safeCuisine}</div>`);
+    if (r.opening_hours) metaLines.push(`<div class="meta-line"><strong>Hours:</strong> ${escapeHtml(r.opening_hours)}</div>`);
+    if (r.address) metaLines.push(`<div class="meta-line"><strong>Street:</strong> ${escapeHtml(r.address)}</div>`);
+    if (r.phone) metaLines.push(`<div class="meta-line"><strong>Phone:</strong> ${escapeHtml(r.phone)}</div>`);
+
+    const altBanner = isQuizResult && r._altNote
+      ? `<div class="alt-banner">${escapeHtml(r._altNote)}</div>`
+      : "";
+
+    const fitStrip = isQuizResult && r._pills && r._pills.length
+      ? `<div class="fit-strip">${r._pills.map(p => `<span class="fit-pill ${p.cls}">${escapeHtml(p.txt)}</span>`).join("")}</div>`
+      : "";
+
+    const noteBlock = r.curated && r.editorial_note
+      ? `<div class="why-box">${escapeHtml(r.editorial_note)}${r.cost_text ? ` (${escapeHtml(r.cost_text)})` : ""}</div>`
+      : "";
+
+    const badge = isQuizResult
+      ? `<span class="match-badge ${r._altNote ? "match-alt" : ""}">${r._matchPct !== null ? `${r._matchPct}% Match` : "Complete Listing"}</span>`
+      : "";
+
+    const actions = [
+      `<a class="action-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`
+    ];
+    if (menuUrl) actions.push(`<a class="action-link" href="${escapeHtml(menuUrl)}" target="_blank" rel="noopener noreferrer nofollow">Menu</a>`);
+    if (socialUrl) actions.push(`<a class="action-link" href="${escapeHtml(socialUrl)}" target="_blank" rel="noopener noreferrer nofollow">${socialLabel(socialUrl)}</a>`);
+    if (website) actions.push(`<a class="action-link" href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer nofollow">Website</a>`);
+    actions.push(`<a class="action-link action-wa" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">Share</a>`);
 
     return `
       <article class="card">
         <div>
           <div class="card-top">
             <div>
-              <h3 style="font-size:1.12rem;">${r.name}</h3>
-              <div style="font-size:0.84rem;color:var(--muted);">${r.area} • ${r.cost_text}</div>
+              <h3 style="font-size:1.08rem;">${safeName}</h3>
+              <div style="font-size:0.84rem;color:var(--muted);">${safeArea}</div>
             </div>
-            ${showMatch ? `<span class="match-badge">${r.matchPct}% Match</span>` : ""}
+            ${badge}
           </div>
-          ${dietBadge}
-          <div style="font-size:0.84rem;color:var(--muted);margin-top:8px;"><strong>Cuisine:</strong> ${r.cuisine}</div>
-          <div class="why-box" style="margin-top:10px;">${r.editorial_note}</div>
+          ${altBanner}
+          <div class="chips">${chips.join("")}</div>
+          ${fitStrip}
+          ${metaLines.join("")}
+          ${noteBlock}
         </div>
         <div>
-          <div class="scores-row">
-            <div>
-              <span>Ambiance: <strong>${r.ambiance_score}/10</strong></span>
-              <div class="bar-bg"><div class="bar-fill" style="width:${r.ambiance_score * 10}%"></div></div>
-            </div>
-            <div>
-              <span>Food Taste: <strong>${r.food_score}/10</strong></span>
-              <div class="bar-bg"><div class="bar-fill" style="width:${r.food_score * 10}%"></div></div>
-            </div>
-          </div>
-          <div class="card-actions" style="margin-top:12px;">
-            <a class="action-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
-            <a class="action-link action-wa" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">📲 Share Vote</a>
-          </div>
+          <div class="card-actions">${actions.join("")}</div>
         </div>
       </article>
     `;
   }
 
+  function togglePreset(key) {
+    if (key === "open_now") refreshOpenNowCache();
+    if (activePresets.has(key)) activePresets.delete(key);
+    else activePresets.add(key);
+
+    document.querySelectorAll(".preset-chip").forEach(btn => {
+      btn.classList.toggle("active", activePresets.has(btn.dataset.preset));
+    });
+    resetAndRenderExplorer();
+  }
+
+  function resetAndRenderExplorer() {
+    explorerLimit = 24;
+    renderExplorer();
+  }
+
+  function loadMoreExplorer() {
+    explorerLimit += 24;
+    renderExplorer();
+  }
+
   function renderExplorer() {
     const q = document.getElementById("search-input").value.toLowerCase().trim();
     const area = document.getElementById("filter-area").value;
-    const diet = document.getElementById("filter-diet").value;
-    const budget = document.getElementById("filter-budget").value;
+    const vType = document.getElementById("filter-type").value;
+    const cuisine = document.getElementById("filter-cuisine").value;
     const sort = document.getElementById("sort-by").value;
 
-    let filtered = RESTAURANTS.filter(r => {
+    const filtered = RESTAURANTS.filter(r => {
       if (area !== "all" && r.area !== area) return false;
-      if (diet !== "all" && r.diet !== diet) return false;
-      if (budget !== "all" && r.budget_two !== budget) return false;
-      if (q && !r.name.toLowerCase().includes(q) && !r.cuisine.toLowerCase().includes(q) && !r.area.toLowerCase().includes(q)) return false;
+      if (vType !== "all" && (r.venue_type || "Restaurant") !== vType) return false;
+      if (cuisine !== "all" && !matchesCraving(r, cuisine)) return false;
+      if (activePresets.has("open_now") && r._openNow !== true) return false;
+      if (activePresets.has("local_only") && r.brand) return false;
+      if (activePresets.has("outdoor_seating") && !r.outdoor_seating) return false;
+      if (activePresets.has("wifi") && !r.wifi) return false;
+      if (activePresets.has("menu_url") && !r.menu_url) return false;
+      if (q) {
+        const hay = `${r.name} ${r.cuisine || ""} ${r.area} ${r.address || ""} ${r.brand || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
 
-    if (sort === "food") filtered.sort((a, b) => b.food_score - a.food_score);
-    else if (sort === "ambiance") filtered.sort((a, b) => b.ambiance_score - a.ambiance_score);
-    else filtered.sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "open_now") {
+      filtered.sort((a, b) =>
+        (b._openNow === true ? 2 : b._openNow === null ? 1 : 0) -
+        (a._openNow === true ? 2 : a._openNow === null ? 1 : 0) ||
+        completenessScore(b) - completenessScore(a) ||
+        a.name.localeCompare(b.name)
+      );
+    } else if (sort === "name") {
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      filtered.sort((a, b) =>
+        (b.curated ? 1 : 0) - (a.curated ? 1 : 0) ||
+        completenessScore(b) - completenessScore(a) ||
+        a.name.localeCompare(b.name)
+      );
+    }
 
     document.getElementById("total-count").textContent = filtered.length;
     document.getElementById("explorer-grid").innerHTML = filtered.length
-      ? filtered.slice(0, 24).map(r => buildCardHTML(r, false)).join("")
-      : `<p style="color:var(--muted);">No restaurants match those exact filters. Try resetting one filter.</p>`;
+      ? filtered.slice(0, explorerLimit).map(r => buildCardHTML(r, false)).join("")
+      : `<p style="color:var(--muted);">No listings match those exact filters. Try clearing a quick chip or filter.</p>`;
+
+    const moreWrap = document.getElementById("load-more-wrap");
+    if (filtered.length > explorerLimit) {
+      const rem = filtered.length - explorerLimit;
+      document.getElementById("load-more-btn").textContent = `Show ${Math.min(24, rem)} More (${rem} left)`;
+      moreWrap.style.display = "block";
+    } else {
+      moreWrap.style.display = "none";
+    }
   }
 
-  // Spin the Wheel Tie-Breaker
   let wheelAngle = 0;
   function openWheelModal() {
-    if (!topMatchesCache.length) return;
+    if (topMatchesCache.length < 2) return;
     document.getElementById("wheel-result").textContent = "";
     document.getElementById("wheel-modal").classList.add("open");
     drawWheel();
@@ -930,7 +1306,7 @@
     const ctx = canvas.getContext("2d");
     const items = topMatchesCache;
     const arc = (2 * Math.PI) / items.length;
-    const colors = ["#ea580c", "#f59e0b", "#16a34a"];
+    const colors = ["#ea580c", "#d97706", "#16a34a", "#0284c7", "#7c3aed"];
 
     ctx.clearRect(0, 0, 300, 300);
     items.forEach((item, i) => {
@@ -940,26 +1316,32 @@
       ctx.arc(150, 150, 140, start, start + arc);
       ctx.fillStyle = colors[i % colors.length];
       ctx.fill();
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
       ctx.save();
       ctx.translate(150, 150);
       ctx.rotate(start + arc / 2);
       ctx.fillStyle = "#fff";
-      ctx.font = "bold 13px sans-serif";
-      ctx.fillText(item.name.slice(0, 18), 28, 5);
+      ctx.textAlign = "right";
+      ctx.font = "bold 12px sans-serif";
+      const label = item.name.length > 16 ? item.name.slice(0, 15) + "…" : item.name;
+      ctx.fillText(label, 128, 4);
       ctx.restore();
     });
   }
 
   function spinWheel() {
-    const spins = 5 + Math.random() * 5;
-    const target = wheelAngle + spins * 2 * Math.PI;
-    const start = performance.now();
+    const startAngle = wheelAngle;
+    const delta = (5 + Math.random() * 5) * 2 * Math.PI;
+    const startTime = performance.now();
     const duration = 2200;
 
     function animate(now) {
-      const t = Math.min(1, (now - start) / duration);
+      const t = Math.min(1, (now - startTime) / duration);
       const ease = 1 - Math.pow(1 - t, 3);
-      wheelAngle = target * ease;
+      wheelAngle = startAngle + delta * ease;
       drawWheel();
       if (t < 1) {
         requestAnimationFrame(animate);
@@ -967,8 +1349,8 @@
         const items = topMatchesCache;
         const arc = (2 * Math.PI) / items.length;
         const norm = (2 * Math.PI - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI);
-        const winner = items[Math.floor(norm / arc)];
-        document.getElementById("wheel-result").textContent = `🎉 Winner: ${winner.name} (${winner.area})!`;
+        const winner = items[Math.floor(norm / arc) % items.length];
+        document.getElementById("wheel-result").textContent = `Winner: ${winner.name} (${winner.area})`;
       }
     }
     requestAnimationFrame(animate);
@@ -977,6 +1359,10 @@
   function closeModal(id) {
     document.getElementById(id).classList.remove("open");
   }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeModal("wheel-modal");
+  });
 
   initData();
 </script>

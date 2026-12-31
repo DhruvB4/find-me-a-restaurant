@@ -3,73 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact &amp; Suggest a Pune Restaurant — Find Me A Restaurant</title>
-  <meta name="description" content="Contact Find Me A Restaurant or suggest a Pune restaurant, cafe, or Pure Veg dining spot to add to our directory." />
+  <title>Contact — Find Me A Restaurant</title>
+  <meta name="description" content="Contact Find Me A Restaurant for general questions, feedback, attribution notices, or privacy-related requests." />
+  <link rel="canonical" href="https://findmearestaurant.in/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact — Find Me A Restaurant" />
+  <meta property="og:description" content="Reach out regarding Find Me A Restaurant (Pune &amp; PCMC) for general inquiries, feedback, or privacy requests." />
+  <meta property="og:url" content="https://findmearestaurant.in/contact.html" />
+  <meta name="theme-color" content="#ea580c" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
-    :root { --bg:#faf9f6; --surface:#fff; --text:#1c1917; --muted:#57534e; --primary:#ea580c; --primary-dark:#c2410c; --border:#e7e5e4; }
+    :root {
+      --bg:#faf9f6; --surface:#fff; --alt:#f3f1ec; --text:#1c1917; --muted:#57534e;
+      --primary:#ea580c; --primary-dark:#c2410c; --ok:#15803d; --ok-soft:#dcfce7;
+      --border:#e7e5e4;
+    }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    header, footer { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 20px; }
-    footer { border-top:1px solid var(--border); border-bottom:none; text-align:center; font-size:0.86rem; color:var(--muted); margin-top:40px; }
-    .wrap { max-width:760px; margin:0 auto; }
-    .nav { display:flex; justify-content:space-between; align-items:center; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    a { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .nav-wrap { max-width:1040px; margin:0 auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .brand { font-weight:800; font-size:1.2rem; color:var(--text); text-decoration:none; }
     .brand span { color:var(--primary); }
-    main { max-width:760px; margin:28px auto; padding:0 20px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; }
-    h1 { font-size:1.85rem; margin-bottom:8px; }
-    p { color:var(--muted); margin-bottom:18px; }
-    label { display:block; font-weight:700; font-size:0.9rem; margin:12px 0 6px; }
-    input, select, textarea { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:9px; font-family:inherit; font-size:0.95rem; }
-    button { margin-top:18px; background:var(--primary); color:#fff; border:none; padding:12px 24px; border-radius:10px; font-weight:700; font-size:0.96rem; cursor:pointer; }
-    button:hover { background:var(--primary-dark); }
-    a { color:var(--primary); text-decoration:none; }
+    .nav-links { display:flex; gap:16px; font-size:0.92rem; font-weight:600; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); }
+    .nav-links a:hover { color:var(--primary); text-decoration:none; }
+    main { max-width:860px; margin:28px auto; padding:0 20px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; overflow-wrap:anywhere; }
+    h1 { font-size:clamp(1.6rem,3.5vw,2rem); margin-bottom:10px; line-height:1.25; }
+    p { color:var(--muted); margin-bottom:12px; }
+    .callout { background:var(--alt); border-radius:10px; padding:14px 16px; font-size:0.92rem; color:var(--text); margin:14px 0 22px; }
+    .success-banner { display:none; background:var(--ok-soft); color:var(--ok); border:1px solid #86efac; border-radius:10px; padding:14px 16px; font-weight:700; margin-bottom:18px; }
+    .success-banner.show { display:block; }
+    label { display:block; font-weight:700; font-size:0.92rem; margin:14px 0 6px; color:var(--text); }
+    input, select, textarea {
+      width:100%; padding:11px 13px; border:1px solid var(--border); border-radius:9px;
+      font-family:inherit; font-size:16px; background:var(--surface); color:var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline:2px solid #fdba74; border-color:var(--primary); }
+    button[type="submit"] {
+      margin-top:18px; background:var(--primary); color:#fff; border:none;
+      padding:12px 24px; border-radius:10px; font-family:inherit; font-size:0.96rem; font-weight:700; cursor:pointer;
+    }
+    button[type="submit"]:hover { background:var(--primary-dark); }
+    .form-note { font-size:0.84rem; color:var(--muted); margin-top:12px; margin-bottom:0; }
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:26px 20px; text-align:center; font-size:0.85rem; color:var(--muted); margin-top:44px; }
+    .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-bottom:8px; }
+    @media (max-width:520px) {
+      header { position:static; }
+      .nav-wrap { padding:10px 14px; }
+      main { padding:0 12px; margin:16px auto; }
+      .card { padding:18px 16px; }
+      button[type="submit"] { width:100%; }
+    }
   </style>
 </head>
 <body>
 <header>
-  <div class="wrap nav">
-    <a href="./index.html" class="brand">🍽️ Find Me A <span>Restaurant</span></a>
-    <a href="./index.html">← Back to Quiz</a>
+  <div class="nav-wrap">
+    <a href="./index.html" class="brand">Find Me A <span>Restaurant</span></a>
+    <nav class="nav-links">
+      <a href="./index.html#quiz-section">Fit Matcher</a>
+      <a href="./index.html#explorer-section">All Pune Spots</a>
+      <a href="./pune/index.html">Pune Guides</a>
+      <a href="./index.html#faq-section">FAQs</a>
+    </nav>
   </div>
 </header>
 <main>
-  <div class="card">
-    <h1>Contact &amp; Suggest a Pune Spot</h1>
-    <p>Know an underrated Pune eatery, Pure Veg thali spot, or cozy cafe we should add? Submit the details below and we will review and tag it within 48 hours.</p>
+  <article class="card">
+    <h1>Contact Find Me A Restaurant</h1>
+    <p>Have a general question, website feedback, attribution notice, or privacy-related request? Send a message using the form below.</p>
+    <div class="callout">
+      <strong>Looking for table bookings, live hours, menu prices, or allergen confirmation?</strong> We are an independent directory and cannot take reservations or confirm kitchen practices—please contact the restaurant directly using the phone number, official menu, social page, or Google Maps link on its listing.
+    </div>
+
+    <div id="success-banner" class="success-banner" role="status">
+      Thank you—your message has been submitted.
+    </div>
 
     <form action="https://formsubmit.co/dhruvjesalanil@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New Pune Restaurant Suggestion — Find Me A Restaurant" />
-      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_subject" value="Find Me A Restaurant — Contact Form" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://findmearestaurant.in/contact.html?submitted=1" />
 
-      <label for="r-name">Restaurant / Cafe Name *</label>
-      <input type="text" id="r-name" name="restaurant_name" required placeholder="e.g., Wadeshwar, Vaishali, Blue Tokai" />
-
-      <label for="r-area">Pune Neighborhood *</label>
-      <input type="text" id="r-area" name="neighborhood" required placeholder="e.g., Koregaon Park, Baner, Kothrud" />
-
-      <label for="r-diet">Dietary Category *</label>
-      <select id="r-diet" name="dietary_category">
-        <option value="100% Pure Veg">100% Pure Veg Only</option>
-        <option value="Veg & Non-Veg Both">Veg &amp; Non-Veg Both</option>
-        <option value="Non-Veg / Grill Focus">Non-Veg / Grill Focus</option>
+      <label for="topic">Inquiry Topic</label>
+      <select id="topic" name="topic">
+        <option value="General Question">General Question</option>
+        <option value="Website Feedback">Website Feedback</option>
+        <option value="Privacy or Data Request">Privacy or Data Request</option>
+        <option value="Attribution or Legal Inquiry">Attribution or Legal Inquiry</option>
+        <option value="Other">Other</option>
       </select>
 
-      <label for="r-notes">Why do you recommend it? (Signature dish, budget, vibe)</label>
-      <textarea id="r-notes" name="notes" rows="4" placeholder="e.g., Best Mysore masala dosa under ₹400 for two, great for family breakfast..."></textarea>
+      <label for="sender-name">Your Name *</label>
+      <input type="text" id="sender-name" name="name" required placeholder="Your name" />
 
-      <label for="sender-email">Your Email (Optional, for update notification)</label>
+      <label for="sender-email">Your Email (Optional — needed if you'd like a reply)</label>
       <input type="email" id="sender-email" name="email" placeholder="you@example.com" />
 
-      <button type="submit">Submit Suggestion</button>
+      <label for="message">Message *</label>
+      <textarea id="message" name="message" rows="5" required placeholder="Share your question, feedback, or attribution inquiry..."></textarea>
+
+      <button type="submit">Send Message</button>
+      <p class="form-note">Submissions are delivered through FormSubmit and used solely to review your message or reply to you. See our <a href="./privacy.html">Privacy Policy</a> for details.</p>
     </form>
-  </div>
+  </article>
 </main>
 <footer>
-  <div class="wrap">
-    <a href="./index.html">Home</a> • <a href="./about.html">About</a> • <a href="./privacy.html">Privacy Policy</a> • <a href="./disclaimer.html">Disclaimer</a>
+  <div class="footer-links">
+    <a href="./index.html">Home</a>
+    <a href="./pune/index.html">Pune Guides</a>
+    <a href="./about.html">About &amp; Methodology</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./disclaimer.html">Disclaimer &amp; Attribution</a>
+    <a href="./contact.html">Contact</a>
   </div>
+  <p>Last updated: 2026-12-31 • Map &amp; venue data: © OpenStreetMap contributors, Overture Maps Foundation.</p>
 </footer>
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("submitted") === "1") {
+      document.getElementById("success-banner").classList.add("show");
+    }
+  })();
+</script>
 </body>
 </html>

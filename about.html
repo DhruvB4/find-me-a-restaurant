@@ -3,54 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About &amp; Scoring Methodology — Find Me A Restaurant</title>
-  <meta name="description" content="Learn how Find Me A Restaurant scores Pune restaurants across Pure Veg rules, companion suitability, budget, ambiance, and food quality." />
+  <title>About &amp; Methodology — Find Me A Restaurant</title>
+  <meta name="description" content="Learn how Find Me A Restaurant matches Pune and PCMC dining spots using a transparent 4-step Match % score, OpenStreetMap and Overture Maps data, and zero fake ratings." />
+  <link rel="canonical" href="https://findmearestaurant.in/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About &amp; Methodology — Find Me A Restaurant" />
+  <meta property="og:description" content="How Find Me A Restaurant matches Pune and PCMC eateries by cuisine, area, venue type, and practical tags—without guessed ratings." />
+  <meta property="og:url" content="https://findmearestaurant.in/about.html" />
+  <meta name="theme-color" content="#ea580c" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
-    :root { --bg:#faf9f6; --surface:#fff; --alt:#f3f1ec; --text:#1c1917; --muted:#57534e; --primary:#ea580c; --border:#e7e5e4; }
+    :root {
+      --bg:#faf9f6; --surface:#fff; --alt:#f3f1ec; --text:#1c1917; --muted:#57534e;
+      --primary:#ea580c; --primary-dark:#c2410c; --border:#e7e5e4;
+    }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    header, footer { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 20px; }
-    footer { border-top:1px solid var(--border); border-bottom:none; text-align:center; font-size:0.86rem; color:var(--muted); margin-top:40px; }
-    .wrap { max-width:860px; margin:0 auto; }
-    .nav { display:flex; justify-content:space-between; align-items:center; }
+    a { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .nav-wrap { max-width:1040px; margin:0 auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .brand { font-weight:800; font-size:1.2rem; color:var(--text); text-decoration:none; }
     .brand span { color:var(--primary); }
+    .nav-links { display:flex; gap:16px; font-size:0.92rem; font-weight:600; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); }
+    .nav-links a:hover { color:var(--primary); text-decoration:none; }
     main { max-width:860px; margin:28px auto; padding:0 20px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; }
-    h1 { font-size:1.9rem; margin-bottom:12px; }
-    h2 { font-size:1.25rem; margin:22px 0 8px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; overflow-wrap:anywhere; }
+    h1 { font-size:clamp(1.6rem,3.5vw,2rem); margin-bottom:10px; line-height:1.25; }
+    h2 { font-size:1.22rem; margin:24px 0 8px; }
     p, li { color:var(--muted); margin-bottom:12px; }
-    ul { padding-left:20px; }
-    a { color:var(--primary); text-decoration:none; }
+    ul { padding-left:20px; margin-bottom:12px; }
+    code { background:var(--alt); padding:1px 5px; border-radius:4px; font-size:0.9em; color:var(--text); }
+    .meta-note { font-size:0.86rem; color:var(--muted); margin-bottom:18px; }
+    .callout { background:var(--alt); border-radius:10px; padding:14px 16px; font-size:0.93rem; color:var(--text); margin-top:16px; }
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:26px 20px; text-align:center; font-size:0.85rem; color:var(--muted); margin-top:44px; }
+    .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-bottom:8px; }
+    @media (max-width:520px) {
+      header { position:static; }
+      .nav-wrap { padding:10px 14px; }
+      main { padding:0 12px; margin:16px auto; }
+      .card { padding:18px 16px; }
+    }
   </style>
 </head>
 <body>
 <header>
-  <div class="wrap nav">
-    <a href="./index.html" class="brand">🍽️ Find Me A <span>Restaurant</span></a>
-    <a href="./index.html">← Back to Quiz</a>
+  <div class="nav-wrap">
+    <a href="./index.html" class="brand">Find Me A <span>Restaurant</span></a>
+    <nav class="nav-links">
+      <a href="./index.html#quiz-section">Fit Matcher</a>
+      <a href="./index.html#explorer-section">All Pune Spots</a>
+      <a href="./pune/index.html">Pune Guides</a>
+      <a href="./index.html#faq-section">FAQs</a>
+    </nav>
   </div>
 </header>
 <main>
-  <div class="card">
+  <article class="card">
     <h1>About Find Me A Restaurant</h1>
-    <p><strong>Find Me A Restaurant</strong> was built to solve a simple everyday problem in Pune: spending 30 minutes scrolling through hundreds of restaurant listings and still not agreeing on where to eat.</p>
-    <p>Instead of forcing you to create an account or dig through dozens of filters, our 5-question quiz narrows Pune's dining hubs down to your top three matches in under 15 seconds.</p>
+    <p class="meta-note">Last updated: December 31, 2026</p>
+    <p><strong>Find Me A Restaurant</strong> is an independent Pune and PCMC dining guide created and maintained by <strong>Dhruv Bhat</strong>. It was built to solve an everyday problem: spending half an hour scrolling through huge listing apps and still struggling to agree on where to eat.</p>
+    <p>With no login or account required, the 4-step Fit Matcher narrows 18 Pune and PCMC neighborhoods down to up to 5 practical options in seconds—pairing open mapping data with direct links to official menus, social pages, and Google Maps for live diner photos, prices, and reviews.</p>
 
-    <h2>How Our Match Percentage &amp; Scoring Works</h2>
+    <h2>How the 4-Step Fit Matcher Works</h2>
     <ul>
-      <li><strong>Strict Dietary Gate:</strong> When you choose <em>100% Pure Veg Only</em>, mixed-kitchen and non-vegetarian venues are completely excluded before scoring begins.</li>
-      <li><strong>Companion Context:</strong> Venues are tagged for <em>First Dates</em> (quiet seating, lighting), <em>Family &amp; Elders</em> (spacious tables, reliable service), <em>Friends</em> (shareable platters, lively vibe), or <em>Solo</em> visits.</li>
-      <li><strong>Ambiance vs. Food Taste (1–10 Scale):</strong> Every venue receives separate ratings for visual setting/decor and core food quality so you can prioritize either Instagram-worthy rooftops or legendary local flavor.</li>
-      <li><strong>Zero Paid Rankings:</strong> Restaurants cannot pay to boost their match score on Find Me A Restaurant.</li>
+      <li><strong>No Guessed Ratings or Costs:</strong> Open-data directory listings do not display invented star ratings, subjective taste scores, or estimated costs for two. Optional venues manually labeled <em>Editor-Verified</em> may include short first-hand notes (and an approximate cost note only when verified), without altering the objective Match % math.</li>
+      <li><strong>Transparent Match % Scoring:</strong> Each step carries a fixed weight—<strong>Area</strong> (30 pts), <strong>Venue Type</strong> (25 pts), <strong>Cuisine</strong> (30 pts), and <strong>Practical Must-Haves</strong> (15 pts split evenly across checked tags). Any step you skip is excluded from the denominator, so narrowing fewer options can still reach 100%.</li>
+      <li><strong>Honest Missing-Data Labels:</strong> Attributes come from <strong>OpenStreetMap</strong> and <strong>Overture Maps Foundation</strong>—covering venue type, cuisine, street address, phone, opening hours (parsed live in Pune IST for <em>Open Now</em> status), official menu and social links, chain/local status, outdoor seating, AC, Wi-Fi, laptop-friendliness, power sockets, reservations, UPI, takeaway, delivery, and wheelchair accessibility where mapped. Blank optional tags are labeled <em>Not listed</em> rather than assumed to be "No."</li>
+      <li><strong>Why We Filter by Cuisine Instead of Veg / Non-Veg Tags:</strong> Crowdsourced dietary tags in open map data are sparse and frequently outdated or inaccurate across Pune. Rather than displaying misleading labels, we focus on cuisine and venue type and link directly to each venue's official menu, social page, or Google Maps listing so you can confirm ingredients, veg/Jain rules, or allergens firsthand.</li>
+      <li><strong>Labeled Fallbacks &amp; Tie-Breaker:</strong> When fewer than 5 exact matches exist in your chosen neighborhood or venue type, the matcher widens to nearby Pune hubs or alternate types and labels each extra card <em>Close Alternative</em>. Ties can be settled with the built-in tie-breaker wheel or shared directly on WhatsApp.</li>
+      <li><strong>Neighborhood Guide Threshold:</strong> Category guides under <code>/pune/</code> (<em>Indian &amp; Local Food</em>, <em>Cafes &amp; Coffee</em>, <em>Bakeries &amp; Sweets</em>, and <em>Area Dining Guide</em>) are generated only when at least 5 qualifying places exist in that neighborhood so lists are not padded with unrelated venues.</li>
+      <li><strong>No Paid Rankings:</strong> Restaurants cannot pay to boost their placement or Match % score in our matcher or directory. The site is kept free through optional display advertising.</li>
     </ul>
-  </div>
+
+    <h2>Updates &amp; Source Verification</h2>
+    <p>Open-data records are refreshed periodically as Pune eateries open, move, or update their mapping details. Because hours, menus, and prices change frequently, please confirm current details directly on the venue's official website, social page, phone number, or Google Maps listing before visiting.</p>
+    <div class="callout">
+      For general inquiries, attribution questions, or privacy-related requests, visit our <a href="./contact.html">Contact page</a>.
+    </div>
+  </article>
 </main>
 <footer>
-  <div class="wrap">
-    <a href="./index.html">Home</a> • <a href="./pune/index.html">Pune Guides</a> • <a href="./privacy.html">Privacy Policy</a> • <a href="./disclaimer.html">Disclaimer</a> • <a href="./contact.html">Contact</a>
+  <div class="footer-links">
+    <a href="./index.html">Home</a>
+    <a href="./pune/index.html">Pune Guides</a>
+    <a href="./about.html">About &amp; Methodology</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./disclaimer.html">Disclaimer &amp; Attribution</a>
+    <a href="./contact.html">Contact</a>
   </div>
+  <p>Last updated: 2026-12-31 • Map &amp; venue data: © OpenStreetMap contributors, Overture Maps Foundation.</p>
 </footer>
 </body>
 </html>
